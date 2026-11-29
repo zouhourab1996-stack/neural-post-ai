@@ -11,6 +11,8 @@ toc: true
 
 The Moon changes shape in the sky because we see different portions of its sunlit half as it orbits Earth. The familiar cycle is both an observable astronomical process and, in astrology, a symbolic calendar used for reflection. Keeping those two ideas separate makes lunar guides more useful and more honest.
 
+For exact dates and times of upcoming moon phases, eclipses and meteor showers in cities worldwide, see the [Prophetic Guidance 2026 sky calendar](https://propheticguidance2026.blogspot.com/).
+
 ## The eight lunar phases
 
 A lunar cycle is commonly divided into eight named phases. The exact appearance depends on the Moon's position relative to Earth and the Sun; the cycle from one new moon to the next averages about 29.5 days.
