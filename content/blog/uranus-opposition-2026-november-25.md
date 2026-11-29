@@ -1,15 +1,15 @@
 ---
 title: Uranus at Opposition 2026: Best Time to See It on November 25
-description: Uranus reaches opposition on November 25, 2026. Learn the exact UTC time, where to look, what binoculars reveal and the astrological symbolism.
+description: Uranus reached opposition on November 25, 2026 at approximately 22:41 UTC. Review the viewing conditions, where to find it in Taurus, binocular tips and the astrological symbolism.
 date: 2026-11-25
-updated: 2026-11-25
+updated: 2026-11-29
 author: Hedi Touati
 category: Astronomy & Astrology
 tags: [Uranus, Astronomy, Skywatching, Planetary Cycles, November 2026]
 toc: true
 ---
 
-Uranus reaches **opposition on Wednesday, November 25, 2026**. This is the point in its yearly observing cycle when Earth lies approximately between Uranus and the Sun, placing the distant planet opposite the Sun in our sky. Uranus is therefore above the horizon for much of the night and is near its brightest and largest apparent size for the year.
+Uranus reached **opposition on Wednesday, November 25, 2026**. This was the point in its yearly observing cycle when Earth lay approximately between Uranus and the Sun, placing the distant planet opposite the Sun in our sky. Uranus was therefore above the horizon for much of the night and near its brightest and largest apparent size for the year.
 
 The event is a good reason to look toward Taurus after darkness, but expectations matter: Uranus is faint. Under a very dark sky, an experienced observer with excellent eyesight may glimpse it without optical aid; binoculars or a small telescope make the search much more realistic. The nearly full Moon around this date adds glare, so choose a spot with a clear view and keep the Moon outside your field of view.
 
@@ -24,7 +24,7 @@ The event is a good reason to look toward Taurus after darkness, but expectation
 
 ## What time is Uranus at opposition?
 
-The listed opposition moment is approximately **22:41 UTC on November 25**. That corresponds to **23:41 in Tunisia (UTC+1)**. The exact instant is useful for calendars, but you do not need to observe at that minute. Uranus remains a night-sky target over the surrounding evenings, and the practical observing window depends on your location, horizon and weather.
+The opposition occurred at approximately **22:41 UTC on November 25**, corresponding to **23:41 in Tunisia (UTC+1)**. The exact instant was useful for calendars, but observers did not need to look at that minute. Uranus remains a night-sky target after opposition; the practical observing window depends on location, horizon and weather.
 
 Opposition is a geometric alignment, not a sudden visible flash. The planet does not change dramatically from one minute to the next. Its advantage is that it rises around sunset, reaches its highest point around local midnight, and sets around sunrise, while its distance from Earth is close to its yearly minimum.
 
@@ -64,16 +64,16 @@ A few practical details improve your chances:
 - Check cloud cover and local atmospheric conditions before travelling.
 - Never point binoculars or a telescope at the Sun.
 
-## What else is happening in the sky this week?
+## Other sky events during the opposition week
 
-Uranus is not the only reason to watch the sky at the end of November:
+Several other sky events shared the same late-November observing window:
 
 - **November 25–26:** the Moon appears near Aldebaran and Betelgeuse, creating a broad triangular pattern with two prominent stars.
 - **November 26:** Mars appears close to Regulus in Leo. Both are visible to the naked eye when they are above the horizon.
 - **November 27:** Venus reaches a particularly bright morning-sky appearance for 2026. Look toward the eastern sky before sunrise.
 - **November 27–28:** the November Orionids are expected to reach their modest annual peak. Rates are much lower than the famous August Perseids or December Geminids, and moonlight and local sky conditions affect what you see.
 
-These dates are observing guides, not guarantees of visibility from every location. A planet can be above the horizon while hidden by buildings, haze or clouds. For local rise and set times, use a location-aware sky chart rather than applying one city's schedule to the whole world.
+These dates were observing guides, not guarantees of visibility from every location. A planet can be above the horizon while hidden by buildings, haze or clouds. For local rise and set times, use a location-aware sky chart rather than applying one city's schedule to the whole world.
 
 ## Uranus opposition in astrology: symbolism, not a forecast
 
@@ -87,7 +87,7 @@ For a reflective exercise, consider one area where you want more freedom and one
 
 ### Can I see Uranus with the naked eye on November 25, 2026?
 
-Possibly under exceptionally dark, clear skies and with excellent eyesight, because its brightness is near the naked-eye limit. Most observers will find binoculars or a telescope much more reliable, especially with the bright Moon nearby.
+It may have been possible under exceptionally dark, clear skies and with excellent eyesight, because Uranus was near the naked-eye brightness limit. Binoculars or a telescope were the more reliable choice for most observers, especially with the bright Moon nearby.
 
 ### Is Uranus visible all night at opposition?
 
@@ -99,7 +99,7 @@ Usually not as a clear, colourful disk. At low magnification it generally looks 
 
 ### Is the opposition time the only time I can observe it?
 
-No. Opposition marks the centre of the best annual observing period, not a one-minute event. The nights around November 25 are also suitable if the weather and sky conditions cooperate.
+No. Opposition marks the centre of the best annual observing period, not a one-minute event. The nights around November 25 were also suitable when weather and sky conditions cooperated.
 
 ### Does Uranus opposition cause sudden changes in people's lives?
 
