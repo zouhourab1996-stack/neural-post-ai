@@ -84,6 +84,10 @@ async function inspectPage(url) {
     try {
       const target = new URL(href, url);
       if (target.origin === new URL(base).origin && target.pathname !== "/") {
+        // Cloudflare Email Address Obfuscation rewrites mailto links to this
+        // edge-managed placeholder. It is not a static page on GitHub Pages and
+        // returns 404 when probed as an ordinary internal destination.
+        if (target.pathname === "/cdn-cgi/l/email-protection") continue;
         internalLinks.add(target.href);
       }
     } catch {
