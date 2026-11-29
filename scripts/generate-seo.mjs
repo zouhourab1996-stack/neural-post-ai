@@ -326,7 +326,7 @@ articles.forEach(function(a){
 });
 
 fs.writeFileSync(path.join(dist,"404.html"),
-  '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><title>Page Not Found | Prophetic</title></head><body><main><h1>Page Not Found</h1><p>The page you requested does not exist.</p><a href="/">Return to Prophetic</a></main></body></html>');
+  '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><title>Page Not Found | Prophetic</title></head><body><main><h1>Page Not Found</h1><p>The page you requested does not exist.</p><a href="/">Return to Prophetic</a><footer><p>Sky calendar blog: <a href="https://propheticguidance2026.blogspot.com/">Prophetic Guidance 2026 – Moon Phases, Astrology Seasons &amp; Sky Calendar</a></p></footer></main></body></html>');
 
 ["manifest.json","ads.txt","googlec2dbc31ac222183d.html","favicon.ico","favicon.svg","logo.svg","icon-192.png","icon-512.png","og-image.jpg","BingSiteAuth.xml"].forEach(function(f){
   var src=path.join("public",f), dst=path.join(dist,f);
