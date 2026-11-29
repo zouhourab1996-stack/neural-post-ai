@@ -33,6 +33,7 @@ export function chrome(active) {
  <div>${BRAND}<p>Astrology, astronomy and chart guides — with clear sources and context.</p></div>
  <div class="col"><strong>Explore</strong><a href="/blog/">All guides</a><a href="/profection-year-calculator/">Profection calculator</a><a href="/topics/">Guides by topic</a><a href="/sitemap/">Site index</a><a href="/editorial/">Editorial policy</a><a href="/ai-policy/">AI policy</a><a href="/blog/feed.xml">RSS feed</a><a href="/support-us/">Support Prophetic</a></div>
  <div class="col"><strong>Company</strong><a href="/about/">About Prophetic</a><a href="/author/hedi-touati/">Hedi Touati, editor</a><a href="/contact/">Contact us</a><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms</a></div>
+<div class="col"><p>Sky calendar blog: <a href="https://propheticguidance2026.blogspot.com/">Prophetic Guidance 2026 – Moon Phases, Astrology Seasons &amp; Sky Calendar</a></p></div>
 </div><div class="pb-container pb-footbottom"><span>© ${new Date().getUTCFullYear()} ${SITE_NAME}. Astrology, astronomy and chart guides.</span><span>Explore thoughtfully. Decide for yourself.</span></div></footer>${TOGGLE_SCRIPT}`,
   };
 }
