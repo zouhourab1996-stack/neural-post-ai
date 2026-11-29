@@ -39,6 +39,7 @@ function chrome(active) {
  <div><a href="/" class="pb-brand"><span class="pb-mark">P</span><span>prophetic<span class="dot">.</span>pw <small>/ signal</small></span></a><p>Astrology guides with dates computed to the minute.</p></div>
  <div class="col"><strong>Explore</strong><a href="/blog/">All guides</a><a href="/tools/mercury-retrograde/">Retrograde calculator</a><a href="/about">About Prophetic</a><a href="/blog/feed.xml">RSS feed</a></div>
  <div class="col"><strong>Company</strong><a href="/about">About Prophetic</a><a href="/contact">Contact us</a><a href="/disclaimer">Disclaimer</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms</a></div>
+<div class="col"><p>Sky calendar blog: <a href="https://propheticguidance2026.blogspot.com/">Prophetic Guidance 2026 – Moon Phases, Astrology Seasons &amp; Sky Calendar</a></p></div>
 </div><div class="pb-container pb-footbottom"><span>© ${new Date().getUTCFullYear()} ${SITE_NAME}. Built for better decisions.</span><span>We research. You decide.</span></div></footer>${TOGGLE_SCRIPT}`,
   };
 }
