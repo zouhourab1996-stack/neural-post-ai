@@ -108,7 +108,7 @@ jobs:
       - name: Submit new URLs to IndexNow (after they are live)
         run: |
           set -e
-          KEY=b00319baec734ccb90683521e219f02f
+          KEY=5f9409f232e25f929bd3e5a49d98bbbe
           URLS=$(curl -fsSL https://prophetic.pw/sitemap.xml \
             | grep -o '<loc>[^<]*</loc>' \
             | sed 's#<loc>##; s#</loc>##' \
