@@ -1,8 +1,8 @@
 ---
-title: Uranus at Opposition 2026: Best Time to See It on November 25
-description: Uranus reached opposition on November 25, 2026 at approximately 22:41 UTC. Review the viewing conditions, where to find it in Taurus, binocular tips and the astrological symbolism.
+title: Uranus Opposition 2026: Date, Time & Viewing Guide
+description: Uranus reached opposition on November 25, 2026 at 22:41 UTC. Learn why the alignment mattered, where Uranus appeared in Taurus and how observers could view it.
 date: 2026-11-25
-updated: 2026-11-29
+updated: 2026-11-30
 author: Hedi Touati
 category: Astronomy & Astrology
 tags: [Uranus, Astronomy, Skywatching, Planetary Cycles, November 2026]
