@@ -491,7 +491,7 @@ for (let n = 1; n <= pages; n++) {
   const slice = publicPosts.slice((n - 1) * POSTS_PER_PAGE, n * POSTS_PER_PAGE);
   const rel = n === 1 ? "blog/index.html" : `blog/page/${n}/index.html`;
   const url = n === 1 ? `${SITE}/blog/` : `${SITE}/blog/page/${n}/`;
-  writeFile(rel, renderList_(slice, { title: n === 1 ? `${BLOG_TITLE} — Astrology, Chart & Sky Guides` : `${BLOG_TITLE} — Page ${n}`, heading: `Astrology, chart<br><em>and sky-event guides.</em>`, description: BLOG_DESCRIPTION, url, base: "/blog/", pageNo: n, pages, tag: null, allTags, allPosts: n === 1 ? publicPosts : null }));
+  writeFile(rel, renderList_(slice, { title: n === 1 ? `${BLOG_TITLE} — Astrology, Chart & Sky Guides` : `${BLOG_TITLE} — Astrology Guides, Page ${n}`, heading: `Astrology, chart<br><em>and sky-event guides.</em>`, description: BLOG_DESCRIPTION, url, base: "/blog/", pageNo: n, pages, tag: null, allTags, allPosts: n === 1 ? publicPosts : null }));
 }
 // Thin-content guard: a tag archive with only one or two public posts is a doorway page,
 // not a useful hub. Thin tags remain reachable (and followed) but are kept out of the index.
