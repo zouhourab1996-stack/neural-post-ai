@@ -1,0 +1,31 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://prophetic.pw/#organization",
+      "name": "Prophetic",
+      "url": "https://prophetic.pw/",
+      "logo": { "@type": "ImageObject", "url": "https://prophetic.pw/logo.svg" },
+      "description": "Independent English-language publication about astrology, birth-chart concepts, lunar phases, planetary cycles and observable sky events.",
+      "founder": { "@id": "https://prophetic.pw/author/hedi-touati/#person" },
+      "contactPoint": { "@type": "ContactPoint", "contactType": "editorial", "email": "anistouati74@gmail.com", "url": "https://prophetic.pw/contact/" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://prophetic.pw/author/hedi-touati/#person",
+      "name": "Hedi Touati",
+      "url": "https://prophetic.pw/author/hedi-touati/",
+      "jobTitle": "Founder & Editor",
+      "worksFor": { "@id": "https://prophetic.pw/#organization" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://prophetic.pw/#website",
+      "name": "Prophetic",
+      "url": "https://prophetic.pw/",
+      "inLanguage": "en-US",
+      "publisher": { "@id": "https://prophetic.pw/#organization" }
+    }
+  ]
+}

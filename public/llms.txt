@@ -6,6 +6,8 @@ The site distinguishes two kinds of material:
 - Astronomy: observable events, dates, orbital motion and visibility. These claims should be checked against the primary references linked in each relevant guide.
 - Astrology: symbolic interpretations used for reflection. They are not scientific predictions and should not be presented as guaranteed outcomes.
 
+- Entity map: https://prophetic.pw/entitymap.json
+
 ## Main sections
 - Homepage: https://prophetic.pw/
 - Blog index: https://prophetic.pw/blog/

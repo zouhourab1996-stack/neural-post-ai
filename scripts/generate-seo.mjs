@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import { TRACKING_HEAD, ADSENSE_HEAD } from "./head-tags.mjs";
 import { fitDesc, fitTitle } from "./seo-fit.mjs";
 import { chrome, themeCss, THEME_SCRIPT, FONT_LINKS } from "./site-chrome.mjs";
-import { ADS_CSS } from "./ads.mjs";
+import { ADS_CSS, adHomepage } from "./ads.mjs";
 import { STATIC_FAQ } from "./static-faq.mjs";
 
 const dist = path.resolve("dist");
@@ -47,7 +47,7 @@ function html(url,title,description,body,json,robots,active) {
   title = fitTitle(title);
   var d = fitDesc(description || title);
   var jsonList = Array.isArray(json) ? json.slice() : (json ? [json] : []);
-  var orgSchema = {"@context":"https://schema.org","@type":"Organization","@id":SITE + "/#organization","name":"Prophetic","url":SITE + "/","logo":{"@type":"ImageObject","url":SITE + "/logo.svg"}};
+  var orgSchema = {"@context":"https://schema.org","@type":"Organization","@id":SITE + "/#organization","name":"Prophetic","url":SITE + "/","logo":{"@type":"ImageObject","url":SITE + "/logo.svg"},"contactPoint":{"@type":"ContactPoint","contactType":"editorial","email":"anistouati74@gmail.com","url":SITE + "/contact/"}};
   if (!jsonList.some(function(j){ return j && j["@type"] === "Organization"; })) jsonList.push(orgSchema);
   jsonList.push({"@context":"https://schema.org","@type":"WebSite","@id":SITE + "/#website","name":"Prophetic","url":SITE + "/","publisher":{"@id":SITE + "/#organization"},"inLanguage":"en-US"});
   jsonList.push({"@context":"https://schema.org","@type":"WebPage","@id":url + "#webpage","url":url,"name":title,"description":d,"isPartOf":{"@id":SITE + "/#website"},"publisher":{"@id":SITE + "/#organization"},"inLanguage":"en-US"});
@@ -72,12 +72,12 @@ function html(url,title,description,body,json,robots,active) {
     '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="manifest" href="/manifest.json">' +
     '<meta name="theme-color" content="#0a0f1e">' +
     TRACKING_HEAD +
-    ([SITE + "/topics/", SITE + "/profection-year-calculator/"].includes(url) ? ADSENSE_HEAD : "") +
+    ([SITE + "/", SITE + "/topics/", SITE + "/profection-year-calculator/"].includes(url) ? ADSENSE_HEAD : "") +
     '<link rel="alternate" type="application/rss+xml" title="Prophetic Blog" href="' + SITE + '/blog/feed.xml">' +
     FONT_LINKS + THEME_SCRIPT +
     '<style>' + themeCss + (url === SITE + "/" ? ADS_CSS : "") + '</style>' + schemaTag + '</head><body>' + c.header +
     '<main class="pb-container"><article class="pb-post"><div class="pb-body">' + body + faqHtml + '</div></article></main>' +
-    c.footer + '</body></html>';
+    (url === SITE + "/" ? adHomepage() : "") + c.footer + '</body></html>';
 }
 
 function writeRoute(route, content) {
@@ -256,7 +256,7 @@ robotsTxt = robotsTxt.replace(/^\s*Sitemap:.*$/gim, "").replace(/\s*$/,"");
 // Keep one authoritative, same-host XML sitemap. A second cross-host sitemap
 // endpoint on sitemaps.prophetic.pw is unnecessary and can complicate property
 // verification and fetch diagnostics in Search Console.
-robotsTxt += "\n\nSitemap: " + SITE + "/sitemap.xml\n";
+robotsTxt += "\n\n# Machine-readable guidance: " + SITE + "/llms.txt  |  entity map: " + SITE + "/entitymap.json\nSitemap: " + SITE + "/sitemap.xml\n";
 fs.writeFileSync(path.join(dist,"robots.txt"), robotsTxt,"utf8");
 
 var AUTHOR_SCHEMA = {
@@ -276,7 +276,8 @@ var HOME_SCHEMA = [
    "description":"Astrology, birth-chart concepts and sky-event guides, with a clear distinction between astronomical observations and symbolic astrological interpretations.",
    "publisher":{"@id":SITE + "/#organization"}},
   {"@context":"https://schema.org","@type":"Organization","@id":SITE + "/#organization","name":"Prophetic","url":SITE + "/",
-   "logo":{"@type":"ImageObject","url":SITE + "/logo.svg"},"founder":{"@id":SITE + "/author/hedi-touati/#person"}}
+   "logo":{"@type":"ImageObject","url":SITE + "/logo.svg"},"contactPoint":{"@type":"ContactPoint","contactType":"editorial","email":"anistouati74@gmail.com","url":SITE + "/contact/"},"founder":{"@id":SITE + "/author/hedi-touati/#person"}},
+  Object.assign({}, AUTHOR_SCHEMA)
 ];
 
 staticPages.concat(reviewPages).forEach(function(p){
