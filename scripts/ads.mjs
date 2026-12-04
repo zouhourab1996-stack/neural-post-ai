@@ -13,11 +13,26 @@ export const ADS_CSS = `
 .ad-slot{display:block;clear:both;margin:28px auto;text-align:center;min-height:280px;max-width:100%;overflow:hidden;contain:layout}
 .ad-slot::before{content:"Advertisement";display:block;font:500 11px/1.4 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8a90a2;margin-bottom:6px}
 .ad-slot--leader{min-height:100px}
-@media (max-width:767px){.ad-slot,.google-auto-placed,ins.adsbygoogle{display:none!important;min-height:0!important;height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}}
 .ad-slot--multiplex{min-height:400px}
 .ad-slot:has(ins[data-ad-status="unfilled"]){min-height:0;margin:0}
 .ad-slot:has(ins[data-ad-status="unfilled"])::before{display:none}
 .ad-rail{display:none}
+@media (max-width:767px){
+ /* Keep the homepage content ahead of advertising on small screens. Disable all
+    display-ad placements on mobile, including Auto ads and sticky/anchor wrappers.
+    This prevents empty ad containers from reserving vertical space before fill. */
+ .ad-slot,.ad-rail,.google-auto-placed,.adsbygoogle,
+ ins.adsbygoogle,.adsbygoogle-noablate,
+ [id^="google_ads_iframe"],iframe[id^="google_ads_iframe"],
+ body>ins,body>div[id*="google_ads"],body>div[class*="google-auto"],
+ .google-auto-placed>div{
+   display:none!important;visibility:hidden!important;opacity:0!important;
+   width:0!important;height:0!important;min-width:0!important;min-height:0!important;
+   max-width:0!important;max-height:0!important;margin:0!important;padding:0!important;
+   border:0!important;overflow:hidden!important;position:static!important;
+ }
+ .ad-slot::before,.ad-slot::after{display:none!important;content:none!important}
+}
 @media (min-width:1200px){
  .pb-layout{display:grid;grid-template-columns:minmax(0,780px) 300px;gap:48px;justify-content:center;align-items:start}
  .pb-layout>.pb-post{margin:0}
@@ -35,14 +50,14 @@ export const adMultiplex = () => slot("multiplex") ? `<div class="ad-slot ad-slo
 export const adRail = () => slot("sidebar") ? `<aside class="ad-rail" aria-label="Advertisement"><div class="ad-rail__inner"><ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="${CLIENT}" data-ad-slot="${slot("sidebar")}"></ins><script>if(window.matchMedia&&matchMedia('(min-width:1200px)').matches)(adsbygoogle=window.adsbygoogle||[]).push({});</script></div></aside>` : "";
 export const hasRail = () => !!slot("sidebar");
 
-const words = (h) => h.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+const words = (h) => h.replace(/<script[\\s\\S]*?<\\/script>/gi, " ").replace(/<style[\\s\\S]*?<\\/style>/gi, " ").replace(/<[^>]+>/g, " ").split(/\\s+/).filter(Boolean).length;
 const CONTAINERS = ["div", "section", "aside", "details", "table", "ul", "ol", "blockquote", "figure", "form", "nav"];
 function depthAt(html, pos) {
   const pre = html.slice(0, pos);
   let d = 0;
   for (const t of CONTAINERS) {
-    d += (pre.match(new RegExp(`<${t}[\\s>]`, "gi")) || []).length;
-    d -= (pre.match(new RegExp(`</${t}\\s*>`, "gi")) || []).length;
+    d += (pre.match(new RegExp(`<${t}[\\\\s>]`, "gi")) || []).length;
+    d -= (pre.match(new RegExp(`</${t}\\\\s*>`, "gi")) || []).length;
   }
   return d;
 }
@@ -56,23 +71,21 @@ export function insertAds(html, totalWords) {
   if (!A && !B && !C) return html;
   const max = totalWords < 1200 ? 1 : totalWords < 2500 ? 2 : totalWords < 4000 ? 3 : 4;
   // mask scripts/styles/comments (same length) so markup inside JS strings is ignored
-  const masked = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/gi, (m) => " ".repeat(m.length));
-  // Body-level H2s: the shallowest nesting level among all H2s (0 for plain posts, 1 for
-  // posts wrapped in a single <div class="pp-article">). Deeper H2s sit in callouts/boxes.
-  const h2s = Array.from(masked.matchAll(/<h2[\s>]/gi)).map((m) => ({ i: m.index, d: depthAt(masked, m.index) }));
+  const masked = html.replace(/<script[\\s\\S]*?<\\/script>|<style[\\s\\S]*?<\\/style>|<!--[\\s\\S]*?-->/gi, (m) => " ".repeat(m.length));
+  const h2s = Array.from(masked.matchAll(/<h2[\\s>]/gi)).map((m) => ({ i: m.index, d: depthAt(masked, m.index) }));
   if (!h2s.length) return html;
   const base = Math.min(...h2s.map((h) => h.d));
   if (base > 1) return html;
   const cuts = h2s.filter((h) => h.d === base).map((h) => h.i);
   if (!cuts.length) return html;
   const bounds = [0, ...cuts, html.length];
-  let out = "", since = 0, total = 0, placedB = 0, aDone = !A, faqSeen = false, lastAdAt = -1e9;
+  let out = "", since = 0, total = 0, placedB = 0, aDone = !A, faqSeen = false;
   for (let k = 0; k < bounds.length - 1; k++) {
     const part = html.slice(bounds[k], bounds[k + 1]);
     if (k > 0) {
       const head = part.slice(0, 300);
-      const isFaq = /<h2[^>]*>[\s\S]{0,80}?(FAQ|Frequently asked)/i.test(head);
-      const isEnd = /<h2[^>]*>[\s\S]{0,40}?(Method|Sources|Related)/i.test(head);
+      const isFaq = /<h2[^>]*>[\\s\\S]{0,80}?(FAQ|Frequently asked)/i.test(head);
+      const isEnd = /<h2[^>]*>[\\s\\S]{0,40}?(Method|Sources|Related)/i.test(head);
       if (isFaq) faqSeen = true;
       if (!aDone && total >= 150 && !isFaq) { out += A; aDone = true; since = 0; }
       else if (isFaq && C && since >= 300) { out += C; since = 0; }
