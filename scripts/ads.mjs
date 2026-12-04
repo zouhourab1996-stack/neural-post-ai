@@ -13,7 +13,7 @@ export const ADS_CSS = `
 .ad-slot{display:block;clear:both;margin:28px auto;text-align:center;min-height:280px;max-width:100%;overflow:hidden;contain:layout}
 .ad-slot::before{content:"Advertisement";display:block;font:500 11px/1.4 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8a90a2;margin-bottom:6px}
 .ad-slot--leader{min-height:100px}
-@media (max-width:767px){.ad-slot,.ad-slot--leader{min-height:280px}}
+@media (max-width:767px){.ad-slot,.google-auto-placed,ins.adsbygoogle{display:none!important;min-height:0!important;height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}}
 .ad-slot--multiplex{min-height:400px}
 .ad-slot:has(ins[data-ad-status="unfilled"]){min-height:0;margin:0}
 .ad-slot:has(ins[data-ad-status="unfilled"])::before{display:none}
