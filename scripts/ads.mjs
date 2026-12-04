@@ -1,6 +1,6 @@
 // Manual AdSense units, inserted at build time. Slot IDs come from scripts/ads-config.json;
 // an empty slot emits nothing (no box, no reserved height). The single adsbygoogle.js loader
-// lives in head-tags.mjs and is not repeated here. Auto ads stay on and fill around these.
+// lives in head-tags.mjs. Keep manual placements responsive and avoid excessive mobile spacing.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -10,28 +10,26 @@ const slot = (k) => String(cfg[k] || "").trim();
 const PUSH = `<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>`;
 
 export const ADS_CSS = `
-.ad-slot{display:block;clear:both;margin:28px auto;text-align:center;min-height:280px;max-width:100%;overflow:hidden;contain:layout}
+.ad-slot{display:block;clear:both;margin:24px auto;text-align:center;min-height:100px;width:100%;max-width:100%;overflow:hidden;contain:layout}
 .ad-slot::before{content:"Advertisement";display:block;font:500 11px/1.4 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8a90a2;margin-bottom:6px}
+.ad-slot ins.adsbygoogle{display:block!important;width:100%;max-width:100%;margin:0 auto}
 .ad-slot--leader{min-height:100px}
-.ad-slot--multiplex{min-height:400px}
+.ad-slot--multiplex{min-height:0}
 .ad-slot:has(ins[data-ad-status="unfilled"]){min-height:0;margin:0}
 .ad-slot:has(ins[data-ad-status="unfilled"])::before{display:none}
 .ad-rail{display:none}
 @media (max-width:767px){
- /* Keep the homepage content ahead of advertising on small screens. Disable all
-    display-ad placements on mobile, including Auto ads and sticky/anchor wrappers.
-    This prevents empty ad containers from reserving vertical space before fill. */
- .ad-slot,.ad-rail,.google-auto-placed,.adsbygoogle,
- ins.adsbygoogle,.adsbygoogle-noablate,
- [id^="google_ads_iframe"],iframe[id^="google_ads_iframe"],
- body>ins,body>div[id*="google_ads"],body>div[class*="google-auto"],
- .google-auto-placed>div{
-   display:none!important;visibility:hidden!important;opacity:0!important;
-   width:0!important;height:0!important;min-width:0!important;min-height:0!important;
-   max-width:0!important;max-height:0!important;margin:0!important;padding:0!important;
-   border:0!important;overflow:hidden!important;position:static!important;
- }
- .ad-slot::before,.ad-slot::after{display:none!important;content:none!important}
+ /* Ads remain enabled on phones, but use compact spacing and never overflow the viewport. */
+ .ad-slot{margin:14px auto;min-height:100px;padding:0 8px;box-sizing:border-box}
+ .ad-slot--leader{min-height:90px}
+ .ad-slot--multiplex{min-height:0}
+ .ad-slot ins.adsbygoogle{max-width:100%!important}
+ .ad-slot::before{margin-bottom:4px;font-size:10px}
+ .ad-rail{display:none!important}
+}
+@media (min-width:768px) and (max-width:1199px){
+ .ad-slot{margin:20px auto;min-height:100px}
+ .ad-rail{display:none}
 }
 @media (min-width:1200px){
  .pb-layout{display:grid;grid-template-columns:minmax(0,780px) 300px;gap:48px;justify-content:center;align-items:start}
@@ -62,15 +60,12 @@ function depthAt(html, pos) {
   return d;
 }
 
-// A: after the intro (before the first top-level H2 once ~150 words are in).
-// B: in-article before a top-level H2, >=500 words since the last unit; cap 1/2/3/4 by length.
-// C: before the FAQ H2 unless a unit sits within 300 words above. No B units after the FAQ starts.
-// Units are only placed at top-level H2 boundaries, never inside lists, tables, callouts or the FAQ.
+// A: after the intro; B: in-article placements with generous content spacing;
+// C: before FAQ. Existing editorial placement logic remains unchanged.
 export function insertAds(html, totalWords) {
   const A = adAfterIntro(), B = adInArticle(), C = adBeforeFaq();
   if (!A && !B && !C) return html;
   const max = totalWords < 1200 ? 1 : totalWords < 2500 ? 2 : totalWords < 4000 ? 3 : 4;
-  // mask scripts/styles/comments (same length) so markup inside JS strings is ignored
   const masked = html.replace(/<script[\\s\\S]*?<\\/script>|<style[\\s\\S]*?<\\/style>|<!--[\\s\\S]*?-->/gi, (m) => " ".repeat(m.length));
   const h2s = Array.from(masked.matchAll(/<h2[\\s>]/gi)).map((m) => ({ i: m.index, d: depthAt(masked, m.index) }));
   if (!h2s.length) return html;
