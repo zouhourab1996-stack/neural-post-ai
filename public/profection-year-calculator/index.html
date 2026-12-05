@@ -12,14 +12,34 @@
 <meta property="og:image" content="https://prophetic.pw/images/blog/natal-chart-reading-guide-2026/natal-chart-wheel-example.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!--pb:head-->
 <style>
-:root{color-scheme:dark;--bg:#0a0f1e;--panel:#121a2d;--panel2:#18243b;--line:#2a3854;--text:#f2f4fa;--muted:#aeb8cc;--gold:#e8c46b;--accent:#b79af5}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1a2542 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}
-a{color:var(--gold)}header{border-bottom:1px solid var(--line);padding:18px 24px}header .nav,main,footer{max-width:920px;margin:auto}.nav{display:flex;justify-content:space-between;gap:18px;align-items:center}.brand{color:var(--text);text-decoration:none;font-weight:750;font-size:20px}.navlinks{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}.navlinks a{text-decoration:none;color:var(--muted)}
-main{padding:44px 24px 72px}h1,h2,h3{line-height:1.2}h1{font-size:clamp(32px,5vw,50px);letter-spacing:-.03em;margin:12px 0 14px}h2{font-size:25px;margin-top:42px}h3{font-size:19px}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700}.lead{font-size:19px;color:#d6deed;max-width:760px}.muted,.small{color:var(--muted)}.tool{margin:30px 0;padding:26px;background:linear-gradient(145deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 60px #0003}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.field{display:block;margin:0 0 18px}.field span{display:block;font-weight:650;margin-bottom:7px}.field input,.field select{width:100%;padding:13px 14px;border:1px solid #465574;border-radius:10px;background:#0b1222;color:var(--text);font:inherit}
-button{border:0;border-radius:11px;background:var(--gold);color:#201a0b;padding:14px 20px;font:700 15px system-ui;cursor:pointer}button:hover{filter:brightness(1.08)}.result{margin-top:22px;padding:20px;border:1px solid #6a5c35;border-radius:14px;background:#1d2434;min-height:120px}.result h3{margin:4px 0 10px;font-size:23px;color:var(--gold)}.result p{margin:7px 0}.note{padding:14px 16px;border-left:3px solid var(--accent);background:#161e31;border-radius:0 10px 10px 0;color:#d5dced}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:18px 0}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left}th{background:#18243b}details{padding:14px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:650}footer{border-top:1px solid var(--line);padding:24px;color:var(--muted);font-size:14px}
-@media(max-width:650px){.grid{grid-template-columns:1fr}header{padding:16px}.nav{align-items:flex-start;flex-direction:column}main{padding:32px 18px 56px}.tool{padding:18px}}
+/* Calculator-specific styles on top of the shared theme (blog.css). */
+.pb-tool-page{--line:hsl(var(--border))}
+.pb-tool-page .eyebrow{color:var(--gold,#f4b860)}
+.pb-tool-page h1{margin:12px 0 14px}
+.pb-tool-page .lead{font-size:1.12rem;color:hsl(var(--foreground)/.86);max-width:760px}
+.pb-tool-page .muted{color:hsl(var(--muted-foreground))}
+.pb-tool-page .tool{margin:30px 0;padding:26px;background:linear-gradient(160deg,hsl(var(--card)) 0%,hsl(var(--background)) 100%);border:1px solid rgba(244,184,96,.28);border-radius:20px;box-shadow:var(--shadow)}
+.pb-tool-page .tool h2{border:0;padding:0}
+.pb-tool-page .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pb-tool-page .field{display:block;margin:0 0 18px}
+.pb-tool-page .field span{display:block;font-weight:600;margin-bottom:7px;font-size:.92rem;color:hsl(var(--foreground))}
+.pb-tool-page .field input,.pb-tool-page .field select{width:100%;min-width:0;padding:12px 14px;border:1px solid hsl(var(--border));border-radius:10px;background:hsl(var(--background));color:hsl(var(--foreground));font:inherit;color-scheme:dark}
+.pb-tool-page .field input:focus,.pb-tool-page .field select:focus{outline:2px solid #f4b860;outline-offset:1px;border-color:#f4b860}
+.pb-tool-page button{border:0;border-radius:10px;background:#f4b860;color:#111827;padding:13px 22px;font:800 .95rem/1.2 inherit;font-family:inherit;cursor:pointer;transition:.15s}
+.pb-tool-page button:hover{background:#ffd08a;transform:translateY(-1px)}
+.pb-tool-page .result{margin-top:22px;padding:20px;border:1px solid rgba(244,184,96,.35);border-radius:14px;background:var(--lime-soft);min-height:120px}
+.pb-tool-page .result h3{margin:4px 0 10px;font-size:1.35rem;color:#f4b860;font-family:Cinzel,Marcellus,Georgia,serif}
+.pb-tool-page .result p{margin:7px 0}
+.pb-tool-page .note{border-left:3px solid #f4b860;border-radius:0 12px 12px 0}
+.pb-tool-page .table-wrap{overflow-x:auto;margin:18px 0;border:1px solid hsl(var(--border));border-radius:12px}
+.pb-tool-page table{margin:0}
+.pb-tool-page details{padding:12px 16px;margin:.6em 0;border:1px solid hsl(var(--border));border-radius:12px;background:hsl(var(--card))}
+.pb-tool-page summary{cursor:pointer;font-weight:700}
+.pb-tool-page summary::marker{color:#f4b860}
+.pb-tool-page details p{color:hsl(var(--muted-foreground));margin:.6em 0 .2em}
+@media(max-width:650px){.pb-tool-page .grid{grid-template-columns:1fr;gap:0}.pb-tool-page .tool{padding:18px}.pb-tool-page{padding-top:24px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Annual Profection Year Calculator","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","url":"https://prophetic.pw/profection-year-calculator/","description":"Calculates the annual profection house, profected sign and traditional Lord of the Year from completed age and rising sign.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Prophetic","url":"https://prophetic.pw/","logo":{"@type":"ImageObject","url":"https://prophetic.pw/logo.svg"}}}
@@ -33,8 +53,8 @@ button{border:0;border-radius:11px;background:var(--gold);color:#201a0b;padding:
 </script>
 </head>
 <body>
-<header><div class="nav"><a class="brand" href="/">Prophetic</a><nav class="navlinks"><a href="/blog/">Blog</a><a href="/blog/profection-year-calculator-2026/">Annual profections guide</a><a href="/topics/">Topics</a></nav></div></header>
-<main>
+<!--pb:header-->
+<main class="pb-container"><article class="pb-post pb-tool-page"><div class="pb-body">
 <p class="eyebrow">Free astrology tool · Whole-sign annual profections</p>
 <h1>Profection Year Calculator</h1>
 <p class="lead">Find your active annual profection house, profected zodiac sign and traditional Lord of the Year using your completed age and natal rising sign.</p>
@@ -98,8 +118,8 @@ button{border:0;border-radius:11px;background:var(--gold);color:#201a0b;padding:
 <details><summary>How do I calculate my annual profection year?</summary><p>Divide your completed age by 12, take the remainder and add 1. That gives the activated whole-sign house. Count forward from your rising sign to find the profected sign; its traditional ruler is the Lord of the Year.</p></details>
 <details><summary>Do I need my exact birth time?</summary><p>You need a reliable rising sign, which is normally calculated from your birth date, exact time and location. This calculator does not calculate the Ascendant.</p></details>
 <details><summary>When does an annual profection year start?</summary><p>This calculator uses completed age and changes the profection at the birthday. Some astrologers use the exact solar return moment, which can differ by hours.</p></details>
-</main>
-<footer><p>Prophetic · Astrology tools and guides with clear methods and source notes.</p><p><a href="/">Home</a> · <a href="/blog/profection-year-calculator-2026/">Annual profections guide</a> · <a href="/about/">About Prophetic</a></p><p>Sky calendar blog: <a href="https://propheticguidance2026.blogspot.com/">Prophetic Guidance 2026 – Moon Phases, Astrology Seasons &amp; Sky Calendar</a></p></footer>
+</div></article></main>
+<!--pb:footer-->
 <script>
 (function(){
  const signs=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
