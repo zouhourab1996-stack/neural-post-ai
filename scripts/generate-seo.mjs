@@ -76,7 +76,7 @@ function html(url,title,description,body,json,robots,active) {
     '<link rel="alternate" type="application/rss+xml" title="Prophetic Blog" href="' + SITE + '/blog/feed.xml">' +
     FONT_LINKS + THEME_SCRIPT +
     '<style>' + themeCss + (url === SITE + "/" ? ADS_CSS : "") + '</style>' + schemaTag + '</head><body>' + c.header +
-    '<main class="pb-container"><article class="pb-post"><div class="pb-body">' + body + faqHtml + '</div></article></main>' +
+    (url === SITE + "/" ? '<main class="astro-home">' + body + (faqHtml ? '<div class="pb-container"><div class="pb-body astro-home-faq">' + faqHtml + '</div></div>' : '') + '</main>' : '<main class="pb-container"><article class="pb-post"><div class="pb-body">' + body + faqHtml + '</div></article></main>') +
     (url === SITE + "/" ? adHomepage() : "") + c.footer + '</body></html>';
 }
 
@@ -108,18 +108,102 @@ var EXPLORE_LIST = '<ul>' + [
   ['/blog/','All astrology articles'], ['/topics/','Guides by topic'], ['/support-us/','Support Prophetic'], ['/about/','About Prophetic'], ['/editorial/','Editorial policy'],
   ['/ai-policy/','AI content policy'], ['/contact/','Contact'], ['/profection-year-calculator/','Annual profection calculator'], ['/sitemap/','HTML sitemap']
 ].map(function(x){ return '<li><a href="' + x[0] + '">' + x[1] + '</a></li>'; }).join('') + '</ul>';
+// ---- Homepage (2026-12-05 astrology layout): hero → about → 12 signs → free sign guide
+// form → topic "services" → latest articles. Full-width sections; all links are existing routes.
+var ORN = '<div class="orn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5l2.2 7.3 7.3 2.2-7.3 2.2L12 22.5l-2.2-9.3L2.5 11l7.3-2.2z"/></svg></div>';
+function secTitle(kick, h, p) { return '<div class="astro-title"><span class="kick">' + kick + '</span><h2>' + h + '</h2>' + ORN + (p ? '<p>' + p + '</p>' : '') + '</div>'; }
+var livePosts = function(){ return blog.posts.filter(function(p){ return !p.noindex && p.category !== 'Fiverr Reviews'; }); };
+function postHref(slug) { return livePosts().some(function(p){ return p.slug === slug; }) ? '/blog/' + slug + '/' : null; }
+function firstHref(slugs) { for (var i = 0; i < slugs.length; i++) { var h = postHref(slugs[i]); if (h) return h; } return postHref('zodiac-sign-dates-2026') || '/blog/'; }
+// [key, name, glyph, dates (tropical, approximate — the Sun's ingress shifts by a day some years), line, preferred article slugs]
+var SIGNS = [
+  ["aries","Aries","\u2648","Mar 21 – Apr 19","Fire · cardinal · ruled by Mars",["saturn-return-in-aries-2026"]],
+  ["taurus","Taurus","\u2649","Apr 20 – May 20","Earth · fixed · ruled by Venus",["full-moon-taurus-hunters-moon-october-2026"]],
+  ["gemini","Gemini","\u264A","May 21 – Jun 20","Air · mutable · ruled by Mercury",["full-moon-gemini-november-24-2026"]],
+  ["cancer","Cancer","\u264B","Jun 21 – Jul 22","Water · cardinal · ruled by the Moon",[]],
+  ["leo","Leo","\u264C","Jul 23 – Aug 22","Fire · fixed · ruled by the Sun",[]],
+  ["virgo","Virgo","\u264D","Aug 23 – Sep 22","Earth · mutable · ruled by Mercury",["mars-enters-virgo-november-2026"]],
+  ["libra","Libra","\u264E","Sep 23 – Oct 22","Air · cardinal · ruled by Venus",[]],
+  ["scorpio","Scorpio","\u264F","Oct 23 – Nov 21","Water · fixed · ruled by Mars (modern: Pluto)",["scorpio-season-2026","venus-returns-scorpio-december-2026","new-moon-scorpio-november-2026"]],
+  ["sagittarius","Sagittarius","\u2650","Nov 22 – Dec 21","Fire · mutable · ruled by Jupiter",["sagittarius-season-2026","new-moon-sagittarius-december-2026"]],
+  ["capricorn","Capricorn","\u2651","Dec 22 – Jan 19","Earth · cardinal · ruled by Saturn",["capricorn-season-2026","new-moon-capricorn-january-2027"]],
+  ["aquarius","Aquarius","\u2652","Jan 20 – Feb 18","Air · fixed · ruled by Saturn (modern: Uranus)",[]],
+  ["pisces","Pisces","\u2653","Feb 19 – Mar 20","Water · mutable · ruled by Jupiter (modern: Neptune)",[]]
+];
+function signHref(s) { return firstHref(s[5]); }
+var ICONS = {
+  chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5"/><path d="M12 2.5v4.5M12 17v4.5M2.5 12H7M17 12h4.5M5.3 5.3l3.2 3.2M15.5 15.5l3.2 3.2M18.7 5.3l-3.2 3.2M8.5 15.5l-3.2 3.2"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/><path d="M17 3v3M15.5 4.5h3"/></svg>',
+  retro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-6 6-6 9 0s6 6 9 0"/><path d="M12 12c-2-4 2-6 3-3"/><path d="m18 9 3 3-3 3"/></svg>',
+  calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m12 13 .9 1.9 2.1.3-1.5 1.5.4 2.1-1.9-1-1.9 1 .4-2.1L9 15.2l2.1-.3z"/></svg>',
+  eclipse: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/><circle cx="13.5" cy="11" r="5.5" fill="currentColor" opacity=".55" stroke="none"/></svg>',
+  tarot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="m12 8 1.2 2.6 2.8.3-2.1 1.9.6 2.8L12 14.2l-2.5 1.4.6-2.8L8 10.9l2.8-.3z"/></svg>'
+};
+// Topic "services": each card links to an existing topic anchor and counts the live guides it covers.
+var SERVICES = [
+  ["chart","Birth chart basics","Planets, houses, aspects and the big three — how to read a natal chart, and what changes without a birth time.","/topics/#birth-chart",/natal|planets-mean|sun-moon-rising|birth-chart|chart-generator|aspects|houses|solar-return|profection/],
+  ["moon","Moon phases","Full and new moon dates with their sign, time zone and source, plus the astronomy behind each phase.","/topics/#moon-sky",/moon/],
+  ["retro","Retrogrades","Mercury, Venus, Mars and Jupiter retrogrades: station dates, apparent motion and the astrological reading.","/topics/#retrogrades",/retrograde/],
+  ["calendar","Zodiac seasons & calendars","When the Sun changes sign, month-by-month astrology calendars and dated transits.","/topics/#seasons",/season|zodiac-sign-dates|astrology-calendar|enters|returns/],
+  ["eclipse","Eclipses & sky events","Solar and lunar eclipses, meteor showers, solstices and oppositions — what you can actually see, and when.","/topics/#moon-sky",/eclipse|meteor|solstice|opposition|portal/],
+  ["tarot","Numerology & tarot","Life path numbers and beginner tarot spreads, explained as reflective practices rather than predictions.","/topics/#numerology-tarot",/life-path|tarot/]
+];
+function servicesHtml() {
+  return SERVICES.map(function(s){
+    var n = livePosts().filter(function(p){ return s[4].test(p.slug); }).length;
+    return '<a class="svc" href="' + s[3] + '"><span class="svc-ic">' + ICONS[s[0]] + '</span><h3>' + esc(s[1]) + '</h3><p>' + esc(s[2]) + '</p>' + (n ? '<span class="count">' + n + ' guide' + (n === 1 ? '' : 's') + ' →</span>' : '<span class="count">Explore →</span>') + '</a>';
+  }).join('');
+}
+function fmtDay(d) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || '')); if (!m) return ''; return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2]-1] + ' ' + (+m[3]) + ', ' + m[1]; }
+function latestHtml() {
+  return livePosts().sort(function(a,b){ return String(b.date||'').localeCompare(String(a.date||'')); }).slice(0, 6).map(function(p){
+    var img = String(p.image || '');
+    var hasImg = img && !/\/og-image\.jpg$/.test(img);
+    var loc = String(p.url||'').replace(SITE,'');
+    return '<a class="lat" href="' + loc + '"><div class="lat-img">' + (hasImg ? '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async">' : '<span class="glyph" aria-hidden="true">✦</span>') + '</div><div class="lat-body"><span class="lat-meta">' + esc(p.category || 'Astrology') + (p.date ? ' · ' + fmtDay(p.date) : '') + '</span><h3>' + esc(p.title) + '</h3>' + (p.description ? '<p>' + esc(String(p.description).slice(0,150)) + (String(p.description).length > 150 ? '…' : '') + '</p>' : '') + '</div></a>';
+  }).join('');
+}
+var SIGN_FORM_SCRIPT = '<script>(function(){var f=document.getElementById("astro-sign-form");if(!f)return;var CUT=[20,19,21,20,21,21,23,23,23,23,22,22];var START=["aquarius","pisces","aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn"];function fromDate(v){var m=/^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(v||"");if(!m)return"";var mo=+m[2],d=+m[3];if(mo<1||mo>12)return"";return d>=CUT[mo-1]?START[mo-1]:START[(mo+10)%12];}var bd=f.querySelector("#astro-birth"),sel=f.querySelector("#astro-sign"),msg=document.getElementById("astro-form-msg");bd.addEventListener("change",function(){var s=fromDate(bd.value);if(s)sel.value=s;});f.addEventListener("submit",function(e){e.preventDefault();var s=sel.value||fromDate(bd.value);if(!s){msg.textContent="Choose your sign or enter your birth date.";return;}var o=sel.querySelector("option[value=\\""+s+"\\"]");var nm=(f.querySelector("#astro-name").value||"").trim();msg.textContent=(nm?nm+", ":"")+"opening the "+(o?o.textContent:s)+" guide…";window.location.href=o.getAttribute("data-href");});})();</script>';
+// Sign from date: before the cut-off day of month M the Sun is still in the previous sign.
 var HOMEPAGE_BODY = ''
- + '<h1>Astrology guides with context and sources</h1>'
+ + '<section class="astro-hero"><div class="pb-container"><div class="astro-hero-in">'
+ + '<span class="kick">Welcome to Prophetic</span>'
+ + '<h1>Astrology guides with <span>context and sources</span></h1>'
+ + '<p>An independent guide to astrology, birth-chart concepts and observable sky events — with dates, time zones and references you can check.</p>'
+ + '<ul class="astro-tags"><li>Horoscopes</li><li>Moon phases</li><li>Astrology guides</li></ul>'
+ + '<div class="astro-cta"><a class="astro-btn" href="/blog/">Read the latest guides</a><a class="astro-btn ghost" href="/profection-year-calculator/">Free profection calculator</a></div>'
+ + '</div></div></section>'
+ + '<section class="astro-sec"><div class="pb-container astro-about"><div>'
+ + '<div class="astro-title"><span class="kick">Know about astrology</span><h2>The sky, explained with care</h2><div class="orn left" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5l2.2 7.3 7.3 2.2-7.3 2.2L12 22.5l-2.2-9.3L2.5 11l7.3-2.2z"/></svg></div></div>'
  + '<p>Prophetic is an independent guide to astrology, birth-chart concepts and observable sky events. We distinguish astronomical observations from symbolic astrological interpretations, link to references where available, and explain uncertainty and time zones.</p>'
- + '<section><h2>Free Annual Profection Year Calculator</h2><p>Calculate your annual profection house, profected zodiac sign and traditional Lord of the Year using your completed age and natal rising sign. The tool uses whole-sign houses and explains the method and its limitations.</p><p><a href="/profection-year-calculator/">Use the free Profection Year Calculator</a></p></section>'
- + '<section><h2>Latest astrology guides</h2>' + postsList(true) + '</section>'
- + '<section><h2>Explore related guides</h2><ul>'
- + '<li><a href="/blog/mercury-retrograde/">Mercury retrograde explained</a> — the apparent-motion effect, with astronomy references.</li>'
- + '<li><a href="/blog/ephemeris-astrology-how-to-check-planetary-dates/">How to check planetary dates with an ephemeris</a> — how to compare sources and time zones.</li>'
- + '<li><a href="/blog/annual-profections-2027-time-lord-guide/">Annual profections and the Time Lord</a> — a traditional timing technique explained.</li>'
-
- + '</ul></section>'
- + '<section><h2>Explore Prophetic</h2>' + EXPLORE_LIST + '</section>'
+ + '<ul class="astro-checks"><li>Dated retrogrades, eclipses, moon phases and meteor showers</li><li>Plain-language birth chart explainers: planets, houses and aspects</li><li>A free <a href="/profection-year-calculator/">annual profection year calculator</a> that finds your house, profected sign and Lord of the Year</li></ul>'
+ + '<a class="astro-btn" href="/about/">About Prophetic</a>'
+ + '</div><div class="astro-pics"><img class="p1" src="/images/home-intro-astrolabe.webp" alt="Brass astrolabe engraved with the twelve zodiac signs" width="640" height="640" loading="lazy" decoding="async"><img class="p2" src="/images/home-intro-moon.webp" alt="Crescent moon over still water with faint constellation lines" width="640" height="640" loading="lazy" decoding="async"></div></div></section>'
+ + '<section class="astro-sec alt" id="zodiac-signs"><div class="pb-container">'
+ + secTitle('Zodiac signs', 'Choose your sign', 'The twelve signs of the tropical zodiac, with their usual Sun-sign dates. Open a sign for our most relevant guide.')
+ + '<div class="zod-grid">' + SIGNS.map(function(s){ return '<a class="zod" href="' + signHref(s) + '"><span class="zod-ic"><span aria-hidden="true">' + s[2] + '\uFE0E</span></span><h3>' + s[1] + '</h3><span class="dates">' + s[3] + '</span><p>' + s[4] + '</p><span class="more">Read more</span></a>'; }).join('') + '</div>'
+ + '<p class="zod-note">Sun-sign boundaries can shift by a day from year to year. Check exact dates in our <a href="' + (postHref('zodiac-sign-dates-2026') || '/blog/') + '">zodiac sign dates guide</a>.</p>'
+ + '</div></section>'
+ + '<section class="astro-band" id="free-sign-guide"><div class="pb-container">'
+ + secTitle('Free and private', 'Get your free sign guide', 'Enter your birth date or pick your sign and we will open the guide that fits it best.')
+ + '<form class="astro-form" id="astro-sign-form" action="/blog/" method="get" autocomplete="off">'
+ + '<div><label for="astro-name">Your name</label><input id="astro-name" type="text" placeholder="Optional"></div>'
+ + '<div><label for="astro-birth">Birth date</label><input id="astro-birth" type="date"></div>'
+ + '<div><label for="astro-sign">Zodiac sign</label><select id="astro-sign"><option value="">Select your sign</option>' + SIGNS.map(function(s){ return '<option value="' + s[0] + '" data-href="' + signHref(s) + '">' + s[1] + '</option>'; }).join('') + '</select></div>'
+ + '<button class="astro-btn" type="submit">Show my guide</button></form>'
+ + '<div id="astro-form-msg" role="status" aria-live="polite"></div>'
+ + '<p class="astro-form-note">Runs entirely in your browser: nothing you type is sent or stored.</p>'
+ + '</div></section>'
+ + '<section class="astro-sec"><div class="pb-container">'
+ + secTitle('What we cover', 'Our guides', 'Practical explainers across the topics readers ask about most.')
+ + '<div class="svc-grid">' + servicesHtml() + '</div>'
+ + '</div></section>'
+ + '<section class="astro-sec alt"><div class="pb-container">'
+ + secTitle('Fresh from the blog', 'Latest astrology guides', '')
+ + '<div class="lat-grid">' + latestHtml() + '</div>'
+ + '<div class="astro-center"><a class="astro-btn" href="/blog/">View all articles</a></div>'
+ + '</div></section>'
+ + SIGN_FORM_SCRIPT
  ;
 // ---- /topics/: the topic hub. Every indexable post appears under exactly one cluster.
 var CLUSTERS = [
