@@ -2,7 +2,7 @@
 title: Annual Profections 2027: Find Your Activated House and Time Lord
 description: Learn how annual profections work, calculate the house activated by your age in 2027, identify its planetary time lord and read the year without overclaiming.
 date: 2026-11-22
-updated: 2026-11-24
+updated: 2026-12-06
 author: Hedi Touati
 category: Astrology
 tags: [Annual Profections, Astrology, Time Lord, 2027, Birth Chart]
@@ -90,7 +90,7 @@ This example does not tell us whether the person will gain or lose money. It ide
 
 ## Use the Profection Year Calculator
 
-You can use our [Profection Year Calculator](/profection-year-calculator/) to identify the activated house and explore the traditional time lord. For a reliable result, enter the birth information carefully and compare the result with your natal chart. If your birth time is unknown, note that house-based timing may be less certain.
+You can use our [Profection Year Calculator](/profection-year-calculator/) to identify the activated house and explore the traditional time lord. For a reliable result, enter the birth information carefully and compare the result with your natal chart. If your birth time is unknown, note that house-based timing may be less certain. For the complete method, the 12-year cycle table and the traditional rulers, see the [profection year calculator guide](/blog/profection-year-calculator-2026/).
 
 ## FAQ
 

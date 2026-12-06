@@ -3,7 +3,7 @@ title: Profection Year Calculator: Find Your Time Lord (2026)
 seoTitle: Profection Year Calculator: Find Your Time Lord
 description: Calculate your annual profection year by age and rising sign. Find the activated whole-sign house, profected zodiac sign and traditional year lord.
 date: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-06
 author: Hedi Touati
 category: Astrology
 tags: [Astrology, Annual Profections, Calculators, Hellenistic Astrology]
@@ -26,6 +26,8 @@ toc: true
 Use the [free annual profection calculator](/profection-year-calculator/) to calculate your active house, profected sign and traditional Lord of the Year. Enter your birth date, your natal rising sign and the date you want to examine.
 
 The calculator uses the completed-age convention and whole-sign houses. It runs entirely in your browser: your birth date is not sent to a server. It does not calculate your Ascendant, so you need a reliable natal chart for the rising sign.
+
+This page explains the method and the full age-by-house table. If you only want to know which house and time lord your age activates during 2027, the shorter [annual profections 2027 guide](/blog/annual-profections-2027-time-lord-guide/) walks through that one year. And if you are deciding whether to read your profection or your solar return chart first, see [annual profections vs solar return](/blog/annual-profections-vs-solar-return/).
 
 ## How to calculate an annual profection
 
