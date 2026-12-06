@@ -98,7 +98,7 @@ In astrological tradition, eclipses are treated as heightened New Moons — mome
 
 ### Mercury retrograde begins (February 9)
 
-Mercury stations retrograde in early Pisces on February 9 and slides back into Aquarius on February 18, the same day the season ends. The retrograde lasts until March 3, 2027. Many people who follow astrology treat this as a period to review, back up and double-check rather than to launch — a habit that is sensible in any month.
+Mercury stations retrograde in early Pisces on February 9 and slides back into Aquarius on February 18, the same day the season ends. The retrograde lasts until March 3, 2027 (see the full [Mercury retrograde February 2027 guide](/blog/mercury-retrograde-february-2027/)). Many people who follow astrology treat this as a period to review, back up and double-check rather than to launch — a habit that is sensible in any month.
 
 ## What Aquarius season means in astrology
 
