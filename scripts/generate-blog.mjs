@@ -311,19 +311,10 @@ function page({ title, description, url, body, active, ld = [], extraCss = "", i
   const schemas = [...ld.filter(Boolean), org, webPage, faqSchemaFromHtml(body)].filter(Boolean);
   const ldTags = schemas.map((j) => `<script type="application/ld+json">${typeof j === "string" ? j : JSON.stringify(j)}</script>`).join("\n");
   const { header, footer } = chrome(active);
-  return `<!doctype html>
-<html lang="${esc(lang)}" class="dark">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${esc(url)}">
-<meta name="robots" content="${noindex ? "noindex,follow" : "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"}">
-<meta name="author" content="${esc(DEFAULT_AUTHOR)}">
-<meta property="og:type" content="${type}"><meta property="og:site_name" content="${SITE_NAME}"><meta property="og:url" content="${esc(url)}">
-const ogDimensions = imageDimensions(image);
-  const ogDimensionTags = ogDimensions ? `<meta property="og:image:width" content="${ogDimensions.width}"><meta property="og:image:height" content="${ogDimensions.height}">` : "";
+  const ogDimensions = imageDimensions(image);
+  const ogDimensionTags = ogDimensions
+    ? `<meta property="og:image:width" content="${ogDimensions.width}"><meta property="og:image:height" content="${ogDimensions.height}">`
+    : "";
   return `<!doctype html>
 <html lang="${esc(lang)}" class="dark">
 <head>
