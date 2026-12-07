@@ -322,7 +322,21 @@ function page({ title, description, url, body, active, ld = [], extraCss = "", i
 <meta name="robots" content="${noindex ? "noindex,follow" : "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"}">
 <meta name="author" content="${esc(DEFAULT_AUTHOR)}">
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="${SITE_NAME}"><meta property="og:url" content="${esc(url)}">
+const ogDimensions = imageDimensions(image);
+  const ogDimensionTags = ogDimensions ? `<meta property="og:image:width" content="${ogDimensions.width}"><meta property="og:image:height" content="${ogDimensions.height}">` : "";
+  return `<!doctype html>
+<html lang="${esc(lang)}" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${esc(url)}">
+<meta name="robots" content="${noindex ? "noindex,follow" : "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"}">
+<meta name="author" content="${esc(DEFAULT_AUTHOR)}">
+<meta property="og:type" content="${type}"><meta property="og:site_name" content="${SITE_NAME}"><meta property="og:url" content="${esc(url)}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${esc(image)}">
+${ogDimensionTags}
 ${published ? `<meta property="article:published_time" content="${published}"><meta property="article:modified_time" content="${modified || published}">` : ""}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${esc(image)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="manifest" href="/manifest.json">
