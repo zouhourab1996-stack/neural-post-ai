@@ -24,3 +24,5 @@ Static HTML + Node.js build scripts · GitHub Pages · Cloudflare DNS
 - Blog feed: https://prophetic.pw/blog/feed.xml
 - Editorial policy: https://prophetic.pw/editorial/
 - AI-use policy: https://prophetic.pw/ai-policy/
+
+All articles: https://zouhourab1996-stack.github.io/site-directory/
