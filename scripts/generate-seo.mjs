@@ -117,18 +117,18 @@ function postHref(slug) { return livePosts().some(function(p){ return p.slug ===
 function firstHref(slugs) { for (var i = 0; i < slugs.length; i++) { var h = postHref(slugs[i]); if (h) return h; } return postHref('zodiac-sign-dates-2026') || '/blog/'; }
 // [key, name, glyph, dates (tropical, approximate — the Sun's ingress shifts by a day some years), line, preferred article slugs]
 var SIGNS = [
-  ["aries","Aries","\u2648","Mar 21 – Apr 19","Fire · cardinal · ruled by Mars",["saturn-return-in-aries-2026"]],
-  ["taurus","Taurus","\u2649","Apr 20 – May 20","Earth · fixed · ruled by Venus",["full-moon-taurus-hunters-moon-october-2026"]],
-  ["gemini","Gemini","\u264A","May 21 – Jun 20","Air · mutable · ruled by Mercury",["full-moon-gemini-november-24-2026"]],
-  ["cancer","Cancer","\u264B","Jun 21 – Jul 22","Water · cardinal · ruled by the Moon",[]],
-  ["leo","Leo","\u264C","Jul 23 – Aug 22","Fire · fixed · ruled by the Sun",[]],
-  ["virgo","Virgo","\u264D","Aug 23 – Sep 22","Earth · mutable · ruled by Mercury",["mars-enters-virgo-november-2026"]],
-  ["libra","Libra","\u264E","Sep 23 – Oct 22","Air · cardinal · ruled by Venus",[]],
-  ["scorpio","Scorpio","\u264F","Oct 23 – Nov 21","Water · fixed · ruled by Mars (modern: Pluto)",["scorpio-season-2026","venus-returns-scorpio-december-2026","new-moon-scorpio-november-2026"]],
-  ["sagittarius","Sagittarius","\u2650","Nov 22 – Dec 21","Fire · mutable · ruled by Jupiter",["sagittarius-season-2026","new-moon-sagittarius-december-2026"]],
-  ["capricorn","Capricorn","\u2651","Dec 22 – Jan 19","Earth · cardinal · ruled by Saturn",["capricorn-season-2026","new-moon-capricorn-january-2027"]],
-  ["aquarius","Aquarius","\u2652","Jan 20 – Feb 18","Air · fixed · ruled by Saturn (modern: Uranus)",[]],
-  ["pisces","Pisces","\u2653","Feb 19 – Mar 20","Water · mutable · ruled by Jupiter (modern: Neptune)",[]]
+  ["aries","Aries","\u2648","Mar 21 – Apr 19","Fire · cardinal · ruled by Mars",["aries-sun-sign-guide","saturn-return-in-aries-2026"]],
+  ["taurus","Taurus","\u2649","Apr 20 – May 20","Earth · fixed · ruled by Venus",["taurus-sun-sign-guide","full-moon-taurus-hunters-moon-october-2026"]],
+  ["gemini","Gemini","\u264A","May 21 – Jun 20","Air · mutable · ruled by Mercury",["gemini-sun-sign-guide","full-moon-gemini-november-24-2026"]],
+  ["cancer","Cancer","\u264B","Jun 21 – Jul 22","Water · cardinal · ruled by the Moon",["cancer-sun-sign-guide"]],
+  ["leo","Leo","\u264C","Jul 23 – Aug 22","Fire · fixed · ruled by the Sun",["leo-sun-sign-guide"]],
+  ["virgo","Virgo","\u264D","Aug 23 – Sep 22","Earth · mutable · ruled by Mercury",["virgo-sun-sign-guide","mars-enters-virgo-november-2026"]],
+  ["libra","Libra","\u264E","Sep 23 – Oct 22","Air · cardinal · ruled by Venus",["libra-sun-sign-guide"]],
+  ["scorpio","Scorpio","\u264F","Oct 23 – Nov 21","Water · fixed · ruled by Mars (modern: Pluto)",["scorpio-sun-sign-guide","scorpio-season-2026","venus-returns-scorpio-december-2026","new-moon-scorpio-november-2026"]],
+  ["sagittarius","Sagittarius","\u2650","Nov 22 – Dec 21","Fire · mutable · ruled by Jupiter",["sagittarius-sun-sign-guide","sagittarius-season-2026","new-moon-sagittarius-december-2026"]],
+  ["capricorn","Capricorn","\u2651","Dec 22 – Jan 19","Earth · cardinal · ruled by Saturn",["capricorn-sun-sign-guide","capricorn-season-2026","new-moon-capricorn-january-2027"]],
+  ["aquarius","Aquarius","\u2652","Jan 20 – Feb 18","Air · fixed · ruled by Saturn (modern: Uranus)",["aquarius-sun-sign-guide"]],
+  ["pisces","Pisces","\u2653","Feb 19 – Mar 20","Water · mutable · ruled by Jupiter (modern: Neptune)",["pisces-sun-sign-guide"]]
 ];
 function signHref(s) { return firstHref(s[5]); }
 var ICONS = {
