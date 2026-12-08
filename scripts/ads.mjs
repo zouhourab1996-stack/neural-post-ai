@@ -14,7 +14,7 @@ export const ADS_CSS = `
 .ad-slot::before{content:"Advertisement";display:block;font:500 11px/1.4 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8a90a2;margin-bottom:6px}
 .ad-slot ins.adsbygoogle{display:block!important;width:100%;max-width:100%;margin:0 auto}
 .ad-slot--leader{min-height:100px}
-.ad-slot--home{min-height:90px}
+.ad-slot--home{min-height:100px}
 .ad-slot--multiplex{min-height:0}
 .ad-slot:has(ins[data-ad-status="unfilled"]){min-height:0;margin:0}
 .ad-slot:has(ins[data-ad-status="unfilled"])::before{display:none}

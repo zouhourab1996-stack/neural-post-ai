@@ -74,7 +74,7 @@ function html(url,title,description,body,json,robots,active) {
     TRACKING_HEAD +
     ([SITE + "/", SITE + "/topics/", SITE + "/profection-year-calculator/"].includes(url) ? ADSENSE_HEAD : "") +
     '<link rel="alternate" type="application/rss+xml" title="Prophetic Blog" href="' + SITE + '/blog/feed.xml">' +
-    FONT_LINKS + THEME_SCRIPT +
+    (url === SITE + "/" ? '<link rel="preload" as="image" href="/images/home-hero-sky.webp" type="image/webp" fetchpriority="high">' : "") + FONT_LINKS + THEME_SCRIPT +
     '<style>' + themeCss + (url === SITE + "/" ? ADS_CSS : "") + '</style>' + schemaTag + '</head><body>' + c.header +
     (url === SITE + "/" ? '<main class="astro-home">' + body + (faqHtml ? '<div class="pb-container"><div class="pb-body astro-home-faq">' + faqHtml + '</div></div>' : '') + '</main>' : '<main class="pb-container"><article class="pb-post"><div class="pb-body">' + body + faqHtml + '</div></article></main>') +
     (url === SITE + "/" ? adHomepage() : "") + c.footer + '</body></html>';
@@ -178,7 +178,7 @@ var HOMEPAGE_BODY = ''
  + '<p>Prophetic is an independent guide to astrology, birth-chart concepts and observable sky events. We distinguish astronomical observations from symbolic astrological interpretations, link to references where available, and explain uncertainty and time zones.</p>'
  + '<ul class="astro-checks"><li>Dated retrogrades, eclipses, moon phases and meteor showers</li><li>Plain-language birth chart explainers: planets, houses and aspects</li><li>A free <a href="/profection-year-calculator/">annual profection year calculator</a> that finds your house, profected sign and Lord of the Year</li></ul>'
  + '<a class="astro-btn" href="/about/">About Prophetic</a>'
- + '</div><div class="astro-pics"><img class="p1" src="/images/home-intro-astrolabe.webp" alt="Brass astrolabe engraved with the twelve zodiac signs" width="640" height="640" loading="lazy" decoding="async"><img class="p2" src="/images/home-intro-moon.webp" alt="Crescent moon over still water with faint constellation lines" width="640" height="640" loading="lazy" decoding="async"></div></div></section>'
+ + '</div><div class="astro-pics"><img class="p1" src="/images/home-intro-astrolabe.webp" alt="Brass astrolabe engraved with the twelve zodiac signs" width="480" height="480" loading="lazy" decoding="async"><img class="p2" src="/images/home-intro-moon.webp" alt="Crescent moon over still water with faint constellation lines" width="480" height="480" loading="lazy" decoding="async"></div></div></section>'
  + '<section class="astro-sec alt" id="zodiac-signs"><div class="pb-container">'
  + secTitle('Zodiac signs', 'Choose your sign', 'The twelve signs of the tropical zodiac, with their usual Sun-sign dates. Open a sign for our most relevant guide.')
  + '<div class="zod-grid">' + SIGNS.map(function(s){ return '<a class="zod" href="' + signHref(s) + '"><span class="zod-ic"><span aria-hidden="true">' + s[2] + '\uFE0E</span></span><h3>' + s[1] + '</h3><span class="dates">' + s[3] + '</span><p>' + s[4] + '</p><span class="more">Read more</span></a>'; }).join('') + '</div>'

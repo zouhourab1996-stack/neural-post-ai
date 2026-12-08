@@ -17,6 +17,6 @@ export const ADSENSE_HEAD = [
 export const TRACKING_HEAD = [
   `<!-- Awin site verification -->`,
   `<meta name="awin-site-verification" content="Awin">`,
-  `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>`,
-  `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}');</script>`,
+  // GA4 is loaded after the page is interactive (first input or 3s after load) so it never blocks rendering.
+  `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}');(function(){var d=0;function l(){if(d)return;d=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GA_ID}';document.head.appendChild(s)}['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,l,{once:true,passive:true})});addEventListener('load',function(){setTimeout(l,3000)})})();</script>`,
 ].join("\n");
