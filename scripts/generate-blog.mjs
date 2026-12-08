@@ -399,7 +399,8 @@ function renderPost(p, all) {
     { "@type": "ListItem", position: 2, name: "Blog", item: SITE + "/blog/" },
     { "@type": "ListItem", position: 3, name: p.title, item: p.url } ] };
   const share = encodeURIComponent(p.url), shareT = encodeURIComponent(p.title);
-  const rail = hasRail() ? adRail() : "";
+  // noindex articles load no AdSense script, so they must not carry ad units either.
+  const rail = hasRail() && !p.noindex ? adRail() : "";
   // Noindex articles may carry legacy tags that have no public archive. Keep those
   // labels visible but unlinked; only link tags backed by a public archive.
   const publicTags = new Set(all.flatMap((post) => post.tags));
@@ -413,7 +414,7 @@ function renderPost(p, all) {
   ${p.showImage ? `<figure class="pb-hero-img"><img src="${esc(p.image)}" alt="${esc(p.imageAlt)}"${imageSizeAttrs(p.image)} loading="eager" fetchpriority="high"></figure>` : ""}
  </header>
  <div class="pb-body">
-${insertAds(p.html, p.words)}
+${p.noindex ? p.html : insertAds(p.html, p.words)}
  </div>
  <aside class="prophetic-support" aria-label="Support Prophetic" style="margin:28px 0;padding:24px;border:1px solid rgba(168,85,247,.28);border-radius:16px;background:linear-gradient(135deg,rgba(108,92,231,.10),rgba(168,85,247,.07));text-align:center">
   <p style="margin:0 0 8px;font-weight:700;font-size:18px">🌙 Support Prophetic</p>
@@ -423,7 +424,7 @@ ${insertAds(p.html, p.words)}
  <div class="pb-share"><span>Share:</span><a href="https://twitter.com/intent/tweet?url=${share}&text=${shareT}" rel="noopener" target="_blank">X / Twitter</a><a href="https://www.facebook.com/sharer/sharer.php?u=${share}" rel="noopener" target="_blank">Facebook</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=${share}" rel="noopener" target="_blank">LinkedIn</a><a href="https://www.reddit.com/submit?url=${share}&title=${shareT}" rel="noopener" target="_blank">Reddit</a><a href="mailto:?subject=${shareT}&body=${share}">Email</a></div>
  <aside class="pb-author"><div class="av">${esc(p.author.slice(0, 1))}</div><div><strong><a rel="author" href="${AUTHOR_SLUG}">${esc(p.author)}</a></strong><span class="pb-author-role">${esc(AUTHOR_TITLE)}</span><p>${esc(AUTHOR_BIO)} Dates, prices and other factual details should be checked against the references linked in each guide. Found an error? <a href="/contact/">Tell us</a> and we will correct it in place, with the correction noted. Last review: ${fmtDate(p.updated)}.</p></div></aside>
  ${prev || next ? `<nav class="pb-prevnext" aria-label="More posts">${prev ? `<a href="/blog/${prev.slug}/"><span>← Older</span>${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a class="next" href="/blog/${next.slug}/"><span>Newer →</span>${esc(next.title)}</a>` : ""}</nav>` : ""}
- ${adMultiplex()}
+ ${p.noindex ? "" : adMultiplex()}
  ${related.length ? `<section class="pb-related"><h2>Related guides</h2><div class="pb-grid">${related.map((r) => card(r)).join("")}</div></section>` : ""}
  <a class="pb-back" href="/blog/">← All posts</a>
 </article>${rail ? rail + "</div>" : ""}</main>`;
