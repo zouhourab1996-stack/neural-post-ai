@@ -15,6 +15,8 @@ export const ADSENSE_HEAD = [
 ].join("\n");
 
 export const TRACKING_HEAD = [
+  `<script async type="application/javascript" src="https://news.google.com/swg/js/v1/swg-basic.js"></script>`,
+  `<script>(self.SWG_BASIC = self.SWG_BASIC || []).push(basicSubscriptions => { basicSubscriptions.init({ type: "NewsArticle", isPartOfType: ["Product"], isPartOfProductId: "CAowr_7ODA:openaccess", clientOptions: { theme: "light", lang: "en" } }); });</script>`,
   `<!-- Awin site verification -->`,
   `<meta name="awin-site-verification" content="Awin">`,
   // GA4 is loaded after the page is interactive (first input or 3s after load) so it never blocks rendering.
