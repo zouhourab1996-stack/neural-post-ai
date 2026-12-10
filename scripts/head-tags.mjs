@@ -15,6 +15,7 @@ export const ADSENSE_HEAD = [
 ].join("\n");
 
 export const TRACKING_HEAD = [
+  `<script>window.googletag = window.googletag || {cmd: []}; googletag.cmd.push(function() { const swgPpsTaxonomies = JSON.parse(localStorage.getItem('subscribe.google.com:ppstaxonomies')); googletag.setConfig({ pps: { taxonomies: swgPpsTaxonomies } }); });</script>`,
   `<script async type="application/javascript" src="https://news.google.com/swg/js/v1/swg-basic.js"></script>`,
   `<script>(self.SWG_BASIC = self.SWG_BASIC || []).push(basicSubscriptions => { basicSubscriptions.init({ type: "NewsArticle", isPartOfType: ["Product"], isPartOfProductId: "CAowr_7ODA:openaccess", clientOptions: { theme: "light", lang: "en" } }); });</script>`,
   `<!-- Awin site verification -->`,
