@@ -2,7 +2,7 @@
 title: Aquarius Season 2027: Dates, Exact Times and Meaning
 description: Aquarius season 2027 runs Jan 20 to Feb 18. Exact start times by time zone, the eclipse and Mercury retrograde dates, and what it means for every sign.
 date: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-11
 author: Hedi Touati
 category: Astrology
 tags: [Aquarius Season, Aquarius 2027, Zodiac Seasons, Astrology Calendar, Zodiac Signs]
@@ -72,7 +72,7 @@ This is the part most calendars skip. Here is everything notable that happens be
 | Jan 20 | 07:30 | Sun enters Aquarius — season begins |
 | Jan 22 | 12:17 | Full Moon at 2°14′ Leo — the [Wolf Moon supermoon](/blog/wolf-moon-january-2027/) |
 | Jan 25 | evening | Mercury enters its pre-retrograde shadow |
-| Feb 1 | 01:26 | Mercury enters Pisces |
+| Feb 1 | 01:26 | Mercury enters Pisces, ending [its first visit to Aquarius](/blog/mercury-enters-aquarius-january-2027/) |
 | Feb 3 | 14:31 | Venus enters Capricorn |
 | Feb 6 | 15:59 | New Moon and [annular solar eclipse](/blog/annular-solar-eclipse-february-2027/) at about 17°37′ Aquarius |
 | Feb 8 | midday | Uranus, the modern ruler of Aquarius, turns direct at about 1°40′ Gemini |
