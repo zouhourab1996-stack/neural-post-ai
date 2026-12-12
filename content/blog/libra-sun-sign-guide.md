@@ -90,8 +90,8 @@ By precession (about 24 degrees by the common Lahiri value), tropical Libra over
 
 ## Sources and further reading
 
-- [International Astronomical Union: The Constellations](https://www.iau.org/Iau/Science/What-we-do/The-Constellations) — official constellation boundaries.
-- [Swiss Ephemeris documentation](https://www.astro.com/swisseph-download/doc/swisseph.pdf) — tropical and sidereal zodiac definitions.
+- [International Astronomical Union: The Constellations](https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx) — official constellation boundaries.
+- [Swiss Ephemeris documentation](https://www.astro.com/swisseph/swisseph.pdf) — tropical and sidereal zodiac definitions.
 - Previous sign: [Virgo](/blog/virgo-sun-sign-guide/). Next sign: [Scorpio](/blog/scorpio-sun-sign-guide/). Related: [Venus retrograde 2026](/blog/venus-retrograde-2026/).
 
 *Editorial note: Sign descriptions are symbolic tradition, not scientific findings or predictions. This guide is general information and not medical, legal or financial advice.*
