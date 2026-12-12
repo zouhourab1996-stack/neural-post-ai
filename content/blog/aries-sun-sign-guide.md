@@ -96,8 +96,8 @@ If you want to use the Aries theme as a journaling frame rather than a predictio
 
 ## Sources and further reading
 
-- [International Astronomical Union: The Constellations](https://www.iau.org/Iau/Science/What-we-do/The-Constellations) — the official constellation boundaries used in astronomy.
-- [Swiss Ephemeris documentation](https://www.astro.com/swisseph-download/doc/swisseph.pdf) — definitions of tropical and sidereal zodiacs and the offset between them.
+- [International Astronomical Union: The Constellations](https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx) — the official constellation boundaries used in astronomy.
+- [Swiss Ephemeris documentation](https://www.astro.com/swisseph/swisseph.pdf) — definitions of tropical and sidereal zodiacs and the offset between them.
 - Continue with [Taurus](/blog/taurus-sun-sign-guide/), the next sign, or [Pisces](/blog/pisces-sun-sign-guide/), the one before it, and our [natal chart reading guide](/blog/natal-chart-reading-guide-2026/).
 
 *Editorial note: Sign descriptions are symbolic tradition, not scientific findings or predictions. This guide is general information and not medical, legal or financial advice.*
