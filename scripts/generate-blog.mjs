@@ -60,7 +60,22 @@ const slugify = (s) => String(s).toLowerCase().normalize("NFKD").replace(/[\u030
 const stripTags = (h) => String(h).replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
 const wordCount = (h) => stripTags(h).split(/\s+/).filter(Boolean).length;
 const fmtDate = (iso) => new Date(iso + (iso.length === 10 ? "T12:00:00Z" : "")).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
-const isoDate = (iso) => new Date(iso + (iso.length === 10 ? "T12:00:00Z" : "")).toISOString();
+const isoDate = (value) => {
+  const raw = String(value ?? "").trim();
+  if (/^\\d{4}-\\d{2}-\\d{2}$/.test(raw)) return new Date(raw + "T12:00:00Z").toISOString();
+  let candidate = raw;
+  // Normalize legacy editorial timestamps such as:
+  // "Sat 2026-11-14 1:00 PM CET (UTC+01:00)" to a valid ISO timestamp.
+  const legacy = raw.match(/^(?:[A-Za-z]{3}\\s+)?(\\d{4}-\\d{2}-\\d{2})\\s+(\\d{1,2}):(\\d{2})\\s*(AM|PM)\\s*(?:[A-Z]{2,5}\\s*)?\\(UTC([+-]\\d{2}:\\d{2})\\)$/i);
+  if (legacy) {
+    let hour = Number(legacy[2]) % 12;
+    if (legacy[4].toUpperCase() === "PM") hour += 12;
+    candidate = legacy[1] + "T" + String(hour).padStart(2, "0") + ":" + legacy[3] + ":00" + legacy[5];
+  }
+  const parsed = new Date(candidate);
+  if (Number.isNaN(parsed.getTime())) throw new Error("Invalid article date; expected ISO 8601 or a supported legacy timestamp: " + raw);
+  return parsed.toISOString();
+};
 const writeFile = (rel, content) => { const p = path.join(dist, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, content, "utf8"); };
 const uniq = (arr) => Array.from(new Set(arr));
 
@@ -389,7 +404,7 @@ function renderPost(p, all) {
     headline: p.title, description: p.description, image: [p.image],
     datePublished: isoDate(p.date), dateModified: isoDate(p.updated),
     author: AUTHOR_PERSON,
-    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE, logo: { "@type": "ImageObject", url: SITE + "/logo.svg" } },
+    publisher: { "@id": SITE + "/#organization" },
     mainEntityOfPage: { "@type": "WebPage", "@id": p.url }, url: p.url,
     articleSection: p.category, keywords: p.tags.join(", "), wordCount: p.words, inLanguage: p.lang === "en" ? "en-US" : p.lang,
     isPartOf: { "@type": "Blog", "@id": SITE + "/blog/#blog", name: BLOG_TITLE },
