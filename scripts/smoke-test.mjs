@@ -50,6 +50,20 @@ const adsTxt = await text(adsResponse);
 check(adsResponse.status === 200, `ads.txt returned HTTP ${adsResponse.status}`);
 check(adsTxt.includes("pub-3898992716389443"), "ads.txt is missing the site's Google publisher record");
 
+// Regression checks for the two known legacy Blogger article URLs.
+const legacyRedirects = [
+  ["/2026/09/total-solar-eclipse-august-2027-leo-century.html", "/blog/solar-eclipse-2027/"],
+  ["/2026/08/venus-retrograde-2026-dates-meaning.html", "/blog/venus-retrograde-2026/"],
+];
+for (const [legacyPath, destination] of legacyRedirects) {
+  const response = await getWithRetry(base + legacyPath);
+  const html = await text(response);
+  check(response.status === 200, `legacy URL ${legacyPath} returned HTTP ${response.status}`);
+  check(html.includes(`content="0; url=${destination}"`), `legacy URL ${legacyPath} is missing its immediate meta refresh`);
+  check(html.includes(`rel="canonical" href="${base + destination}"`), `legacy URL ${legacyPath} has the wrong canonical target`);
+  check(!/name=["']robots["'][^>]*noindex/i.test(html), `legacy URL ${legacyPath} is blocked by noindex`);
+}
+
 const internalLinks = new Set();
 async function inspectPage(url) {
   let response;
