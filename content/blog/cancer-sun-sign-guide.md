@@ -96,8 +96,8 @@ The tropical sign Cancer begins at the June solstice. The Sun is actually in the
 
 ## Sources and further reading
 
-- [International Astronomical Union: The Constellations](https://www.iau.org/Iau/Science/What-we-do/The-Constellations) — official constellation boundaries.
-- [Swiss Ephemeris documentation](https://www.astro.com/swisseph-download/doc/swisseph.pdf) — tropical and sidereal zodiac definitions.
+- [International Astronomical Union: The Constellations](https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx) — official constellation boundaries.
+- [Swiss Ephemeris documentation](https://www.astro.com/swisseph/swisseph.pdf) — tropical and sidereal zodiac definitions.
 - Previous sign: [Gemini](/blog/gemini-sun-sign-guide/). Next sign: [Leo](/blog/leo-sun-sign-guide/). Related: [full moon sleep science](/blog/full-moon-sleep-science/).
 
 *Editorial note: Sign descriptions are symbolic tradition, not scientific findings or predictions. This guide is general information and not medical, legal or financial advice.*
