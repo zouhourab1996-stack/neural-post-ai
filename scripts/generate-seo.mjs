@@ -49,7 +49,7 @@ function html(url,title,description,body,json,robots,active) {
   var jsonList = Array.isArray(json) ? json.slice() : (json ? [json] : []);
   var orgSchema = {"@context":"https://schema.org","@type":"Organization","@id":SITE + "/#organization","name":"Prophetic","url":SITE + "/","logo":{"@type":"ImageObject","url":SITE + "/logo.svg"},"contactPoint":{"@type":"ContactPoint","contactType":"editorial","email":"anistouati74@gmail.com","url":SITE + "/contact/"}};
   if (!jsonList.some(function(j){ return j && j["@type"] === "Organization"; })) jsonList.push(orgSchema);
-  jsonList.push({"@context":"https://schema.org","@type":"WebSite","@id":SITE + "/#website","name":"Prophetic","url":SITE + "/","publisher":{"@id":SITE + "/#organization"},"inLanguage":"en-US"});
+  if (!jsonList.some(function(j){ return j && j["@type"] === "WebSite" && j["@id"] === SITE + "/#website"; })) jsonList.push({"@context":"https://schema.org","@type":"WebSite","@id":SITE + "/#website","name":"Prophetic","url":SITE + "/","publisher":{"@id":SITE + "/#organization"},"inLanguage":"en-US"});
   jsonList.push({"@context":"https://schema.org","@type":"WebPage","@id":url + "#webpage","url":url,"name":title,"description":d,"isPartOf":{"@id":SITE + "/#website"},"publisher":{"@id":SITE + "/#organization"},"inLanguage":"en-US"});
   var faqRows = STATIC_FAQ[new URL(url).pathname] || [];
   if (faqRows.length) jsonList.push({"@context":"https://schema.org","@type":"FAQPage","mainEntity":faqRows.map(function(row){ return {"@type":"Question","name":row[0],"acceptedAnswer":{"@type":"Answer","text":row[1]}}; })});
