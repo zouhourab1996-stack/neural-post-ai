@@ -92,8 +92,8 @@ Because of precession, tropical Leo (July 23 to August 22) lines up roughly with
 
 ## Sources and further reading
 
-- [International Astronomical Union: The Constellations](https://www.iau.org/Iau/Science/What-we-do/The-Constellations) — official constellation boundaries.
-- [Swiss Ephemeris documentation](https://www.astro.com/swisseph-download/doc/swisseph.pdf) — tropical and sidereal zodiac definitions.
+- [International Astronomical Union: The Constellations](https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx) — official constellation boundaries.
+- [Swiss Ephemeris documentation](https://www.astro.com/swisseph/swisseph.pdf) — tropical and sidereal zodiac definitions.
 - Previous sign: [Cancer](/blog/cancer-sun-sign-guide/). Next sign: [Virgo](/blog/virgo-sun-sign-guide/). Related: [Sun, Moon and Rising signs](/blog/sun-moon-rising-signs-big-three-guide-2026/).
 
 *Editorial note: Sign descriptions are symbolic tradition, not scientific findings or predictions. This guide is general information and not medical, legal or financial advice.*
