@@ -14,7 +14,7 @@ toc: true
 - The Moon goes through **eight phases** in an average of **29.53 days** (the synodic month), from new moon to full moon and back.
 - Phases happen because we see more or less of the Moon's **sunlit half** as it orbits Earth, not because of Earth's shadow.
 - Each phase is a single **instant** that happens at the same moment worldwide; only the local clock time and date change.
-- The next new moon is **December 9, 2026 at 00:51 UTC** and the next full moon (the Cold Moon) is **December 24, 2026 at 01:28 UTC**. [Jump to the full 2027 table](#moon-phase-dates-for-2027-utc).
+- The next new moon is **January 7, 2027 at 20:24 UTC** and the next full moon (the Cold Moon) is **December 24, 2026 at 01:28 UTC**. [Jump to the full 2027 table](#moon-phase-dates-for-2027-utc).
 :::
 
 The Moon changes shape because, as it circles Earth, we see a different slice of the half that faces the Sun. That cycle is something anyone can watch from a backyard, and it is also the oldest calendar astrology has. This guide keeps the two clearly apart: first what astronomers mean by each phase, then the symbolic meanings astrologers give them, then every phase date for 2027 so you can plan observing nights, journaling or a ritual without guessing.
