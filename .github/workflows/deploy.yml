@@ -124,7 +124,7 @@ jobs:
             fi
           done
           if [ -z "$LIVE" ]; then echo "No new live URLs to submit."; exit 0; fi
-          BODY="{\"host\":\"prophetic.pw\",\"key\":\"$KEY\",\"keyLocation\":\"https://prophetic.pw/KEY.txt\",\"urlList\":[${LIVE%,}]}"
+          BODY="{\"host\":\"prophetic.pw\",\"key\":\"$KEY\",\"keyLocation\":\"https://prophetic.pw/${KEY}.txt\",\"urlList\":[${LIVE%,}]}"
           for EP in https://www.bing.com/indexnow https://api.indexnow.org/indexnow; do
             STATUS=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$EP" \
               -H "Content-Type: application/json; charset=utf-8" -d "$BODY")
