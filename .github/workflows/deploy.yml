@@ -108,7 +108,7 @@ jobs:
       - name: Submit new URLs to IndexNow (after they are live)
         run: |
           set -e
-          KEY=5f9409f232e25f929bd3e5a49d98bbbe
+          KEY=8c32c6c6466cc114f39000b2d617f2ef
           URLS=$(curl -fsSL https://prophetic.pw/sitemap.xml \
             | grep -o '<loc>[^<]*</loc>' \
             | sed 's#<loc>##; s#</loc>##' \
@@ -124,7 +124,7 @@ jobs:
             fi
           done
           if [ -z "$LIVE" ]; then echo "No new live URLs to submit."; exit 0; fi
-          BODY="{\"host\":\"prophetic.pw\",\"key\":\"$KEY\",\"keyLocation\":\"https://prophetic.pw/$KEY.txt\",\"urlList\":[${LIVE%,}]}"
+          BODY="{\"host\":\"prophetic.pw\",\"key\":\"$KEY\",\"keyLocation\":\"https://prophetic.pw/KEY.txt\",\"urlList\":[${LIVE%,}]}"
           for EP in https://www.bing.com/indexnow https://api.indexnow.org/indexnow; do
             STATUS=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$EP" \
               -H "Content-Type: application/json; charset=utf-8" -d "$BODY")
