@@ -533,4 +533,28 @@ fs.writeFileSync(path.join(dist, "blog", "manifest.json"), JSON.stringify({
   pages: Array.from({ length: pages }, (_, k) => k === 0 ? `${SITE}/blog/` : `${SITE}/blog/page/${k + 1}/`),
   posts: publicPosts.map((p) => ({ slug: p.slug, url: p.url, title: p.title, description: p.description, date: p.date, updated: p.updated, tags: p.tags, category: p.category, readingTime: p.readingTime, image: p.image, file: p.file, canonical: p.canonical, words: p.words })),
 }, null, 2));
+
+// Indexability regression checks: pagination must remain crawlable but noindex,
+// thin tag archives must be noindex, and public articles must remain indexable.
+// Never use robots.txt to hide these URLs: Google must be able to crawl the meta robots tag.
+const assertPageDirective = (relative, shouldNoindex, expectedCanonical) => {
+  const file = path.join(dist, relative, "index.html");
+  if (!fs.existsSync(file)) throw new Error(`Missing generated SEO page: ${relative}`);
+  const html = fs.readFileSync(file, "utf8");
+  const canonical = html.match(/<link\\s+rel=["']canonical["']\\s+href=["']([^"']+)["']/i)?.[1];
+  const robots = html.match(/<meta\\s+name=["']robots["']\\s+content=["']([^"']+)["']/i)?.[1] || "";
+  if (canonical !== expectedCanonical) throw new Error(`Canonical mismatch on ${relative}: ${canonical || "missing"}`);
+  if (shouldNoindex !== /noindex/i.test(robots)) throw new Error(`Unexpected robots directive on ${relative}: ${robots || "missing"}`);
+};
+for (let n = 2; n <= pages; n++) {
+  assertPageDirective(`blog/page/${n}`, true, `${SITE}/blog/page/${n}/`);
+}
+for (const tag of allTags) {
+  const thin = isThinTag(tag);
+  assertPageDirective(`blog/tag/${slugify(tag)}`, thin, `${SITE}/blog/tag/${slugify(tag)}/`);
+}
+for (const post of publicPosts) {
+  assertPageDirective(`blog/${post.slug}`, false, post.canonical || post.url);
+}
+console.log(`[blog] indexability verified: ${pages - 1} paginated archive(s) noindex, ${allTags.filter(isThinTag).length} thin tag(s) noindex, ${publicPosts.length} public articles indexable.`);
 console.log(`[blog] ${publicPosts.length} public post(s), ${posts.length} total source post(s), ${allTags.length} tag(s), ${pages} index page(s) → dist/blog/`);
