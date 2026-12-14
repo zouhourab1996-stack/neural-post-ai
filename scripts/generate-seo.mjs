@@ -313,6 +313,11 @@ if (indexablePosts.length) {
 var seenLoc = {};
 sitemapUrls = sitemapUrls.filter(function(u){ if (seenLoc[u[0]] || (!/^https:\/\//.test(u[0]) && !/\/$/.test(u[0]))) return false; seenLoc[u[0]] = 1; return true; });
 var urls = sitemapUrls.map(function(u){ return u[0]; });
+// Archive pagination is navigational only. Keep it crawlable for discovery,
+// but never advertise /blog/page/N/ as an indexable sitemap destination.
+if (urls.some(function(u){ return /\\/blog\\/page\\/\\d+\\/$/.test(u); })) {
+  throw new Error("Sitemap validation failed: paginated blog archives must not be listed.");
+}
 
 var sitemapXml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   sitemapUrls.map(function(u){
