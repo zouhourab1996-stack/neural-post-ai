@@ -541,8 +541,8 @@ const assertPageDirective = (relative, shouldNoindex, expectedCanonical) => {
   const file = path.join(dist, relative, "index.html");
   if (!fs.existsSync(file)) throw new Error(`Missing generated SEO page: ${relative}`);
   const html = fs.readFileSync(file, "utf8");
-  const canonical = html.match(/<link\\s+rel=["']canonical["']\\s+href=["']([^"']+)["']/i)?.[1];
-  const robots = html.match(/<meta\\s+name=["']robots["']\\s+content=["']([^"']+)["']/i)?.[1] || "";
+  const canonical = html.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i)?.[1];
+  const robots = html.match(/<meta\s+name=["']robots["']\s+content=["']([^"']+)["']/i)?.[1] || "";
   if (canonical !== expectedCanonical) throw new Error(`Canonical mismatch on ${relative}: ${canonical || "missing"}`);
   if (shouldNoindex !== /noindex/i.test(robots)) throw new Error(`Unexpected robots directive on ${relative}: ${robots || "missing"}`);
 };
