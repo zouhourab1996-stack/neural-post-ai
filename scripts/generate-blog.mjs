@@ -519,7 +519,17 @@ for (let n = 1; n <= pages; n++) {
 const MIN_TAG_POSTS = 3;
 const MIN_TAG_WORDS = 300;
 const tagDescription = (t) => { const n = publicPosts.filter((p) => p.tags.includes(t)).length; return `Explore ${n} Prophetic astrology ${n === 1 ? "guide" : "guides"} about ${t}, with clear explanations, useful context and related dates checked by the editorial team.`; };
-const tagUniqueWords = (t) => wordCount(`${t} ${tagDescription(t)}`);
+// Measure the visible text on the actual tag archive cards, not only the short
+// meta description. The previous implementation measured ~20 words for every
+// tag, making MIN_TAG_WORDS=300 impossible to reach and noindexing every tag hub.
+const tagUniqueWords = (t) => {
+  const taggedPosts = publicPosts.filter((p) => p.tags.includes(t));
+  return wordCount([
+    t,
+    tagDescription(t),
+    ...taggedPosts.flatMap((p) => [p.title, p.description]),
+  ].join(" "));
+};
 const isThinTag = (t) => publicPosts.filter((p) => p.tags.includes(t)).length < MIN_TAG_POSTS || tagUniqueWords(t) < MIN_TAG_WORDS;
 allTags.forEach((t) => {
   const slice = publicPosts.filter((p) => p.tags.includes(t));
