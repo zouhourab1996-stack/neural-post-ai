@@ -11,7 +11,7 @@ const dist = path.resolve("dist");
 const SITE = "https://prophetic.pw";
 
 const staticPages = [
-  ["/", "Prophetic — Astrology Guides & Free Profection Calculator", "Explore astrology guides, moon phases, eclipses and birth-chart tools. Use our free annual profection calculator to find your house, zodiac sign and Time Lord."],
+  ["/", "Prophetic Astrology — Astrology Guides & Free Profection Calculator", "Explore astrology guides, moon phases, eclipses and birth-chart tools. Use our free annual profection calculator to find your house, zodiac sign and Time Lord."],
   ["/about/", "About Prophetic — Our Editorial Approach", "Who publishes Prophetic, how we distinguish astronomy from astrological interpretation, how we handle sources and corrections, and our editorial standards."],
   ["/contact/", "Contact the Prophetic Editorial Team", "Contact the Prophetic editorial team with corrections, sourcing questions, feedback, or a carefully researched pitch."],
   ["/support-us/", "Support Prophetic — Help Keep Our Guides Free", "Support Prophetic with an optional contribution to help maintain free astrology and sky-event guides."],
@@ -47,9 +47,9 @@ function html(url,title,description,body,json,robots,active) {
   title = fitTitle(title);
   var d = fitDesc(description || title);
   var jsonList = Array.isArray(json) ? json.slice() : (json ? [json] : []);
-  var orgSchema = {"@context":"https://schema.org","@type":"Organization","@id":SITE + "/#organization","name":"Prophetic","url":SITE + "/","logo":{"@type":"ImageObject","url":SITE + "/logo.svg"},"contactPoint":{"@type":"ContactPoint","contactType":"editorial","email":"anistouati74@gmail.com","url":SITE + "/contact/"}};
+  var orgSchema = {"@context":"https://schema.org","@type":"Organization","@id":SITE + "/#organization","name":"Prophetic Astrology","alternateName":"Prophetic","url":SITE + "/","logo":{"@type":"ImageObject","url":SITE + "/logo.svg"},"contactPoint":{"@type":"ContactPoint","contactType":"editorial","email":"anistouati74@gmail.com","url":SITE + "/contact/"}};
   if (!jsonList.some(function(j){ return j && j["@type"] === "Organization"; })) jsonList.push(orgSchema);
-  if (!jsonList.some(function(j){ return j && j["@type"] === "WebSite" && j["@id"] === SITE + "/#website"; })) jsonList.push({"@context":"https://schema.org","@type":"WebSite","@id":SITE + "/#website","name":"Prophetic","url":SITE + "/","publisher":{"@id":SITE + "/#organization"},"inLanguage":"en-US"});
+  if (!jsonList.some(function(j){ return j && j["@type"] === "WebSite" && j["@id"] === SITE + "/#website"; })) jsonList.push({"@context":"https://schema.org","@type":"WebSite","@id":SITE + "/#website","name":"Prophetic Astrology","alternateName":"Prophetic","url":SITE + "/","publisher":{"@id":SITE + "/#organization"},"inLanguage":"en-US"});
   jsonList.push({"@context":"https://schema.org","@type":"WebPage","@id":url + "#webpage","url":url,"name":title,"description":d,"isPartOf":{"@id":SITE + "/#website"},"publisher":{"@id":SITE + "/#organization"},"inLanguage":"en-US"});
   var faqRows = STATIC_FAQ[new URL(url).pathname] || [];
   if (faqRows.length) jsonList.push({"@context":"https://schema.org","@type":"FAQPage","mainEntity":faqRows.map(function(row){ return {"@type":"Question","name":row[0],"acceptedAnswer":{"@type":"Answer","text":row[1]}}; })});
@@ -66,7 +66,7 @@ function html(url,title,description,body,json,robots,active) {
     '<link rel="canonical" href="' + url + '">' +
     '<meta property="og:type" content="website"><meta property="og:url" content="' + url + '">' +
     '<meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(d) + '">' +
-    '<meta property="og:image" content="' + SITE + '/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="Prophetic">' +
+    '<meta property="og:image" content="' + SITE + '/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="Prophetic Astrology">' +
     '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' + esc(title) + '">' +
     '<meta name="twitter:description" content="' + esc(d) + '"><meta name="twitter:image" content="' + SITE + '/og-image.jpg">' +
     '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="manifest" href="/manifest.json">' +
@@ -167,7 +167,7 @@ var SIGN_FORM_SCRIPT = '<script>(function(){var f=document.getElementById("astro
 // Sign from date: before the cut-off day of month M the Sun is still in the previous sign.
 var HOMEPAGE_BODY = ''
  + '<section class="astro-hero"><div class="pb-container"><div class="astro-hero-in">'
- + '<span class="kick">Welcome to Prophetic</span>'
+ + '<span class="kick">Welcome to Prophetic Astrology</span>'
  + '<h1>Astrology guides with <span>context and sources</span></h1>'
  + '<p>An independent guide to astrology, birth-chart concepts and observable sky events — with dates, time zones and references you can check.</p>'
  + '<ul class="astro-tags"><li>Horoscopes</li><li>Moon phases</li><li>Astrology guides</li></ul>'
@@ -351,8 +351,8 @@ fs.writeFileSync(path.join(dist,"robots.txt"), robotsTxt,"utf8");
 var AUTHOR_SCHEMA = {
   "@context":"https://schema.org","@type":"Person","@id":SITE + "/author/hedi-touati/#person",
   name:"Hedi Touati", url:SITE + "/author/hedi-touati/", jobTitle:"Founder & Editor",
-  description:"Founder and editor of Prophetic, an independent publication about astrology, birth-chart concepts and sky events.",
-  worksFor:{"@type":"Organization","@id":SITE + "/#organization","name":"Prophetic","url":SITE + "/","logo":{"@type":"ImageObject","url":SITE + "/logo.svg"}},
+  description:"Founder and editor of Prophetic Astrology (also known as Prophetic), an independent publication about astrology, birth-chart concepts and sky events.",
+  worksFor:{"@type":"Organization","@id":SITE + "/#organization","name":"Prophetic Astrology","alternateName":"Prophetic","url":SITE + "/","logo":{"@type":"ImageObject","url":SITE + "/logo.svg"}},
   knowsAbout:["Astrology","Birth charts","Planetary transits","Retrograde motion","Moon phases"]
 };
 
@@ -361,10 +361,10 @@ var AUTHOR_PROFILE_SCHEMA = {
   "mainEntity":Object.assign({}, AUTHOR_SCHEMA, {"@context":undefined})
 };
 var HOME_SCHEMA = [
-  {"@context":"https://schema.org","@type":"WebSite","@id":SITE + "/#website","name":"Prophetic","url":SITE + "/","inLanguage":"en-US",
+  {"@context":"https://schema.org","@type":"WebSite","@id":SITE + "/#website","name":"Prophetic Astrology","alternateName":"Prophetic","url":SITE + "/","inLanguage":"en-US",
    "description":"Astrology, birth-chart concepts and sky-event guides, with a clear distinction between astronomical observations and symbolic astrological interpretations.",
    "publisher":{"@id":SITE + "/#organization"}},
-  {"@context":"https://schema.org","@type":"Organization","@id":SITE + "/#organization","name":"Prophetic","url":SITE + "/",
+  {"@context":"https://schema.org","@type":"Organization","@id":SITE + "/#organization","name":"Prophetic Astrology","alternateName":"Prophetic","url":SITE + "/",
    "logo":{"@type":"ImageObject","url":SITE + "/logo.svg"},"contactPoint":{"@type":"ContactPoint","contactType":"editorial","email":"anistouati74@gmail.com","url":SITE + "/contact/"},"founder":{"@id":SITE + "/author/hedi-touati/#person"}},
   Object.assign({}, AUTHOR_SCHEMA)
 ];
