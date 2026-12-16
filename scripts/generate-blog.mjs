@@ -18,7 +18,7 @@ import { chrome, themeCss, THEME_SCRIPT, FONT_LINKS } from "./site-chrome.mjs";
 import { ADS_CSS, insertAds, adMultiplex, adRail, hasRail } from "./ads.mjs";
 
 const SITE = "https://prophetic.pw";
-const SITE_NAME = "Prophetic";
+const SITE_NAME = "Prophetic Astrology";
 // Titles are capped at 60 characters because search results truncate past that.
 // The " | Prophetic" brand suffix costs 12 characters, so it is only appended when
 // the result still fits — otherwise the bare seoTitle is used instead.
@@ -28,12 +28,12 @@ const pageTitle = (seoTitle) => {
   const branded = lead + " | " + SITE_NAME;
   return branded.length >= 30 && branded.length <= 60 ? branded : fitTitle(lead + " Astrology Guide | " + SITE_NAME);
 };
-const BLOG_TITLE = "Prophetic Blog";
+const BLOG_TITLE = "Prophetic Astrology Blog";
 const BLOG_DESCRIPTION = "Long-form astrology guides covering planetary cycles, moon phases, sky events and birth-chart concepts, edited by Hedi Touati.";
 const DEFAULT_AUTHOR = "Hedi Touati";
 const AUTHOR_SLUG = "/author/hedi-touati/";
 const AUTHOR_TITLE = "Founder & Editor";
-const AUTHOR_BIO = "Hedi Touati is the founder and editor of Prophetic. The publication focuses on accessible astrology explainers, chart concepts and dated sky-event guides. Astrological interpretations are presented as symbolic perspectives, distinct from measurable astronomical observations.";
+const AUTHOR_BIO = "Hedi Touati is the founder and editor of Prophetic Astrology, also known as Prophetic. The publication focuses on accessible astrology explainers, chart concepts and dated sky-event guides. Astrological interpretations are presented as symbolic perspectives, distinct from measurable astronomical observations.";
 // E-E-A-T: a named, linkable Person author, not an unnamed editorial team.
 const AUTHOR_PERSON = {
   "@type": "Person",
@@ -42,7 +42,7 @@ const AUTHOR_PERSON = {
   url: SITE + AUTHOR_SLUG,
   jobTitle: AUTHOR_TITLE,
   description: AUTHOR_BIO,
-  worksFor: { "@type": "Organization", name: SITE_NAME, url: SITE + "/", logo: { "@type": "ImageObject", url: SITE + "/logo.svg" } },
+  worksFor: { "@type": "Organization", name: SITE_NAME, alternateName: "Prophetic", url: SITE + "/", logo: { "@type": "ImageObject", url: SITE + "/logo.svg" } },
   knowsAbout: ["Astrology", "Birth charts", "Planetary transits", "Retrograde motion", "Moon phases", "Numerology"],
 };
 const DEFAULT_IMAGE = SITE + "/og-image.jpg";
@@ -321,7 +321,7 @@ function loadPosts() {
 
 // ------------------------------------------------------------------ layout
 function page({ title, description, url, body, active, ld = [], extraCss = "", image = DEFAULT_IMAGE, type = "website", noindex = false, published, modified, lang = "en", feed = true }) {
-  const org = { "@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#organization", name: SITE_NAME, url: SITE + "/", logo: { "@type": "ImageObject", url: SITE + "/logo.svg" } };
+  const org = { "@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#organization", name: SITE_NAME, alternateName: "Prophetic", url: SITE + "/", logo: { "@type": "ImageObject", url: SITE + "/logo.svg" } };
   const webPage = { "@context": "https://schema.org", "@type": "WebPage", "@id": url + "#webpage", url, name: title, description, isPartOf: { "@id": SITE + "/#website" }, publisher: { "@id": SITE + "/#organization" }, inLanguage: lang === "en" ? "en-US" : lang };
   const schemas = [...ld.filter(Boolean), org, webPage, faqSchemaFromHtml(body)].filter(Boolean);
   const ldTags = schemas.map((j) => `<script type="application/ld+json">${typeof j === "string" ? j : JSON.stringify(j)}</script>`).join("\n");
