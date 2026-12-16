@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 export const SITE = "https://prophetic.pw";
-export const SITE_NAME = "Prophetic";
+export const SITE_NAME = "Prophetic Astrology";
 
 export const themeCss = fs.readFileSync(path.join(process.cwd(), "scripts", "blog", "blog.css"), "utf8");
 
