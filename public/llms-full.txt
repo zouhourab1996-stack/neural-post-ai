@@ -1,7 +1,8 @@
-# Prophetic — Full AI-Readable Site Guide
+# Prophetic Astrology (Prophetic) — Full AI-Readable Site Guide
 
 ## Identity and scope
-Prophetic is an independent English-language publication at https://prophetic.pw/. Its subject areas include astrology, natal-chart concepts, annual profections, lunar phases, planetary cycles, numerology, tarot as a reflective practice, and observable sky events.
+The canonical publisher name is **Prophetic Astrology**. **Prophetic** is the site's short brand name. The official website and canonical entity URL is https://prophetic.pw/.
+Prophetic Astrology, also known by its short brand name Prophetic, is an independent English-language publication at https://prophetic.pw/. Its subject areas include astrology, natal-chart concepts, annual profections, lunar phases, planetary cycles, numerology, tarot as a reflective practice, and observable sky events.
 
 ## Important distinction: astronomy and astrology
 Astronomy concerns measurable objects and events: orbital motion, phases, eclipses, meteor showers, solstices, event timing and visibility. Numerical or safety claims should be checked against primary astronomical sources linked in the relevant article.
