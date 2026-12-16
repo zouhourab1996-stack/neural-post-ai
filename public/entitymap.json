@@ -4,12 +4,23 @@
     {
       "@type": "Organization",
       "@id": "https://prophetic.pw/#organization",
-      "name": "Prophetic",
+      "name": "Prophetic Astrology",
       "url": "https://prophetic.pw/",
-      "logo": { "@type": "ImageObject", "url": "https://prophetic.pw/logo.svg" },
-      "description": "Independent English-language publication about astrology, birth-chart concepts, lunar phases, planetary cycles and observable sky events.",
-      "founder": { "@id": "https://prophetic.pw/author/hedi-touati/#person" },
-      "contactPoint": { "@type": "ContactPoint", "contactType": "editorial", "email": "anistouati74@gmail.com", "url": "https://prophetic.pw/contact/" }
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://prophetic.pw/logo.svg"
+      },
+      "description": "Prophetic Astrology (also known as Prophetic) is an independent English-language publication about astrology, birth-chart concepts, lunar phases, planetary cycles and observable sky events.",
+      "founder": {
+        "@id": "https://prophetic.pw/author/hedi-touati/#person"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "editorial",
+        "email": "anistouati74@gmail.com",
+        "url": "https://prophetic.pw/contact/"
+      },
+      "alternateName": "Prophetic"
     },
     {
       "@type": "Person",
@@ -17,15 +28,21 @@
       "name": "Hedi Touati",
       "url": "https://prophetic.pw/author/hedi-touati/",
       "jobTitle": "Founder & Editor",
-      "worksFor": { "@id": "https://prophetic.pw/#organization" }
+      "worksFor": {
+        "@id": "https://prophetic.pw/#organization"
+      },
+      "description": "Founder and editor of Prophetic Astrology, an independent publication about astrology, birth-chart concepts and sky events."
     },
     {
       "@type": "WebSite",
       "@id": "https://prophetic.pw/#website",
-      "name": "Prophetic",
+      "name": "Prophetic Astrology",
       "url": "https://prophetic.pw/",
       "inLanguage": "en-US",
-      "publisher": { "@id": "https://prophetic.pw/#organization" }
+      "publisher": {
+        "@id": "https://prophetic.pw/#organization"
+      },
+      "alternateName": "Prophetic"
     }
   ]
 }
