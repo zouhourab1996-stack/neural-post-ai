@@ -48,6 +48,7 @@ The average time from one new moon to the next is **29.53 days**, the synodic mo
 
 Because 12 cycles take about 354 days, a calendar year usually has 12 full moons with 11 days left over. Every two or three years those leftover days add up to a 13th full moon. That is where the term **Blue Moon** comes from. In 2027 the seasonal Blue Moon falls on **May 20**, the third full moon in a spring season that has four.
 
+<p class="printable-callout"><strong>Printable calendar:</strong> every 2027 new, quarter and full moon on one year-at-a-glance page. <a href="https://propheticmoon.gumroad.com/l/2027-moon-phase-calendar-printable" rel="noopener">Download the 2027 Moon Phase Calendar</a>.</p>
 ## Moon phase dates for 2027 (UTC)
 
 All times below are in Coordinated Universal Time (UTC), rounded to the minute, and cross-checked against [timeanddate.com's 2027 lunar calendar](https://www.timeanddate.com/moon/phases/) and our own ephemeris calculation. To convert to your local time, add your UTC offset (New York is UTC−5 in winter, UTC−4 in summer; Paris is UTC+1, UTC+2 in summer).
